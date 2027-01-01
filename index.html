@@ -1,536 +1,917 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>THE SYSTEM — Personal Glow-Up OS</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
-          },
-          colors: {
-            system: {
-              bg: '#060a14',
-              cyan: '#22d3ee',
-              purple: '#a855f7',
-              gold: '#fbbf24',
-              danger: '#ef4444',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
   <style>
-    body {
-      background-color: #060a14;
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(34, 211, 238, 0.08), transparent 36%),
-        radial-gradient(circle at 88% 88%, rgba(168, 85, 247, 0.09), transparent 40%),
-        linear-gradient(rgba(34, 211, 238, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(34, 211, 238, 0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-      color: #e2e8f0;
-      min-height: 100vh;
+    :root {
+      --bg: #050914;
+      --bg-card: rgba(10, 18, 36, 0.88);
+      --bg-gate: rgba(16, 12, 38, 0.9);
+      --bg-input: #0b1326;
+      --border: rgba(34, 211, 238, 0.3);
+      --border-strong: rgba(34, 211, 238, 0.6);
+      --border-purple: rgba(168, 85, 247, 0.45);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --cyan: #22d3ee;
+      --blue: #0284c7;
+      --purple: #a855f7;
+      --gold: #fbbf24;
+      --emerald: #10b981;
+      --red: #ef4444;
+      --rose: #fb7185;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
     }
 
-    .sys-panel {
-      background: rgba(10, 18, 36, 0.80);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      box-shadow: 0 0 24px rgba(34, 211, 238, 0.08), inset 0 0 20px rgba(34, 211, 238, 0.03);
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(34, 211, 238, 0.09), transparent 36%),
+        radial-gradient(circle at 88% 88%, rgba(168, 85, 247, 0.1), transparent 40%),
+        linear-gradient(rgba(34, 211, 238, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.028) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+
+    .app-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.07), inset 0 0 18px rgba(34, 211, 238, 0.025);
     }
 
     .gate-panel {
-      background: rgba(16, 12, 36, 0.84);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(168, 85, 247, 0.5);
-      box-shadow: 0 0 28px rgba(168, 85, 247, 0.14), inset 0 0 20px rgba(168, 85, 247, 0.05);
+      background: var(--bg-gate);
+      border: 1px solid var(--border-purple);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 0 26px rgba(168, 85, 247, 0.14), inset 0 0 18px rgba(168, 85, 247, 0.04);
     }
 
-    .glow-cyan-text { text-shadow: 0 0 12px rgba(34, 211, 238, 0.65); }
-    .glow-purple-text { text-shadow: 0 0 12px rgba(168, 85, 247, 0.75); }
+    .mono { font-family: var(--mono); }
+    .muted { color: var(--muted); }
+    .dim { color: var(--dim); }
+    .text-cyan { color: var(--cyan); }
+    .text-purple { color: #d8b4fe; }
+    .text-gold { color: var(--gold); }
+    .text-emerald { color: #6ee7b7; }
+    .text-red { color: #fca5a5; }
+    .hidden { display: none !important; }
 
-    .xp-fill {
-      background: linear-gradient(90deg, #0284c7 0%, #22d3ee 100%);
-      box-shadow: 0 0 16px rgba(34, 211, 238, 0.6);
-      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Header */
+    .sys-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: rgba(34, 211, 238, 0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--cyan);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.25);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: #67e8f9;
+      text-shadow: 0 0 10px rgba(34, 211, 238, 0.55);
+    }
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+    .header-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      background: rgba(11, 19, 38, 0.9);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-gold { border-color: rgba(251, 191, 36, 0.45); color: var(--gold); }
+    .pill-amber { border-color: rgba(245, 158, 11, 0.4); color: #fcd34d; }
+
+    /* Nav Tabs */
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 6px;
+    }
+    .tab-btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tab-btn:hover { color: #cffafe; background: rgba(30, 41, 59, 0.6); }
+    .tab-btn.active {
+      background: rgba(34, 211, 238, 0.18);
+      color: #a5f3fc;
+      border-color: var(--border-strong);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.2);
     }
 
-    .xp-fill-locked {
-      background: linear-gradient(90deg, #7e22ce 0%, #a855f7 60%, #e879f9 100%);
-      box-shadow: 0 0 18px rgba(168, 85, 247, 0.85);
-      animation: pulseLock 1.8s ease-in-out infinite;
+    /* Layout Grids */
+    .dash-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+    .cal-grid-wrap { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .shop-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .shop-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .dash-grid { grid-template-columns: 5fr 7fr; }
+      .cal-grid-wrap { grid-template-columns: 8fr 4fr; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .shop-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
-    @keyframes pulseLock {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.72; }
+    /* Typography & Section Headers */
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--cyan);
+      margin-bottom: 2px;
+    }
+    .sec-title { font-family: var(--mono); font-size: 18px; font-weight: 800; color: #fff; }
+    .flex-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    /* Buttons & Inputs */
+    .btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(100, 116, 139, 0.5);
+      background: #1e293b;
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(1.12); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-cyan { background: var(--cyan); color: #06101f; border-color: #67e8f9; }
+    .btn-cyan-soft { background: rgba(34, 211, 238, 0.15); color: #a5f3fc; border-color: rgba(34, 211, 238, 0.5); }
+    .btn-purple { background: #7e22ce; color: #f3e8ff; border-color: rgba(192, 132, 252, 0.7); }
+    .btn-gold { background: rgba(251, 191, 36, 0.18); color: #fde68a; border-color: rgba(251, 191, 36, 0.6); }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); }
+    .btn-sm { padding: 5px 10px; font-size: 11px; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: #fff;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: var(--sans);
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--cyan); }
+    .label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
     }
 
-    @keyframes modalPop {
-      0% { transform: scale(0.92) translateY(10px); opacity: 0; }
-      100% { transform: scale(1) translateY(0); opacity: 1; }
+    /* Status Window */
+    .name-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid transparent;
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 800;
+      width: 100%;
+      outline: none;
+      padding: 2px 0;
+    }
+    .name-input:hover { border-bottom-color: rgba(34, 211, 238, 0.4); }
+    .name-input:focus { border-bottom-color: var(--cyan); }
+
+    .rank-badge {
+      width: 64px; height: 64px;
+      border-radius: 12px;
+      border: 2px solid var(--border-strong);
+      background: rgba(34, 211, 238, 0.1);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.22);
+    }
+    .rank-badge .rl { font-family: var(--mono); font-size: 28px; font-weight: 800; line-height: 1; }
+
+    .xp-box {
+      background: rgba(5, 10, 22, 0.78);
+      border: 1px solid #1e293b;
+      border-radius: 11px;
+      padding: 12px;
+      margin: 14px 0;
+    }
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+      transition: width 0.35s ease;
+    }
+    .bar-fill-locked {
+      background: linear-gradient(90deg, #7e22ce, #c084fc);
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.8);
+      animation: pulseLock 1.6s ease-in-out infinite;
+    }
+    @keyframes pulseLock { 0%,100% { opacity: 1; } 50% { opacity: 0.65; } }
+
+    .attr-card {
+      background: rgba(6, 12, 26, 0.7);
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+    }
+    .attr-bar { height: 6px; background: #0f172a; border-radius: 999px; overflow: hidden; margin-top: 5px; }
+    .attr-bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #1e293b;
+      text-align: center;
+    }
+    .mini-stat-box {
+      background: rgba(6, 12, 26, 0.65);
+      border: 1px solid #1e293b;
+      border-radius: 9px;
+      padding: 8px 6px;
     }
 
-    .animate-modal-pop { animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    /* Quests */
+    .quest-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid #1e293b;
+      background: rgba(6, 12, 26, 0.7);
+      margin-bottom: 9px;
+      transition: border-color 0.15s ease;
+    }
+    .quest-item:hover { border-color: rgba(34, 211, 238, 0.4); }
+    .quest-item.done { background: rgba(6, 78, 59, 0.22); border-color: rgba(16, 185, 129, 0.4); }
+    .quest-check {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      border: 2px solid rgba(34, 211, 238, 0.55);
+      background: #0f172a;
+      color: #052e16;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-weight: 900;
+      font-size: 14px;
+    }
+    .quest-item.done .quest-check {
+      background: var(--emerald);
+      border-color: #34d399;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+      display: inline-block;
+    }
+    .badge-gold { border-color: rgba(251, 191, 36, 0.45); color: #fde68a; background: rgba(251, 191, 36, 0.1); }
+    .badge-purple { border-color: rgba(168, 85, 247, 0.5); color: #e9d5ff; background: rgba(168, 85, 247, 0.15); }
+    .badge-emerald { border-color: rgba(16, 185, 129, 0.5); color: #a7f3d0; background: rgba(16, 185, 129, 0.14); }
+    .badge-red { border-color: rgba(239, 68, 68, 0.5); color: #fecaca; background: rgba(239, 68, 68, 0.14); }
 
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #060a14; }
-    ::-webkit-scrollbar-thumb { background: rgba(34, 211, 238, 0.3); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.55); }
+    .all-clear-box {
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: rgba(6, 12, 26, 0.72);
+      margin: 12px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .all-clear-box.claimed { border-color: rgba(16, 185, 129, 0.6); background: rgba(16, 185, 129, 0.1); }
+
+    /* Gate Objectives */
+    .gate-obj {
+      background: rgba(6, 10, 24, 0.75);
+      border: 1px solid #2e1065;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .gate-obj.active { border-color: rgba(192, 132, 252, 0.55); }
+
+    /* Shop Cards */
+    .shop-card {
+      background: rgba(6, 12, 26, 0.75);
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .shop-card:hover { border-color: rgba(251, 191, 36, 0.45); }
+
+    /* Calendar */
+    .cal-weekdays, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .cal-weekdays div { text-align: center; font-family: var(--mono); font-size: 11px; color: var(--muted); padding-bottom: 4px; }
+    .cal-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 9px;
+      border: 1px solid #1e293b;
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px;
+    }
+    .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-cell.clear { background: rgba(16, 185, 129, 0.2); border-color: rgba(52, 211, 153, 0.7); color: #a7f3d0; }
+    .cal-cell.partial { background: rgba(34, 211, 238, 0.18); border-color: rgba(34, 211, 238, 0.7); color: #a5f3fc; }
+    .cal-cell.missed { background: rgba(239, 68, 68, 0.15); border-color: rgba(248, 113, 113, 0.55); color: #fecaca; }
+    .cal-cell.selected { outline: 2px solid var(--purple); }
+    .cal-cell.today { border-width: 2px; }
+
+    /* Sub-cards inside Settings */
+    .sub-card {
+      background: rgba(6, 12, 26, 0.78);
+      border: 1px solid #1e293b;
+      border-radius: 11px;
+      padding: 12px;
+    }
+    .day-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 9px; border-radius: 7px;
+      background: #0f172a; border: 1px solid #334155;
+      font-family: var(--mono); font-size: 11px; cursor: pointer;
+    }
+
+    /* Modals & Toasts */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-box { max-width: 400px; width: 100%; padding: 22px; text-align: center; }
+    .toast-wrap {
+      position: fixed; bottom: 16px; right: 16px; z-index: 70;
+      display: flex; flex-direction: column; gap: 8px; max-width: 320px;
+      pointer-events: none;
+    }
+    .toast {
+      background: #091224;
+      border: 1px solid var(--border-strong);
+      color: #cffafe;
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .toast.gold { border-color: rgba(251, 191, 36, 0.65); color: #fde68a; }
+    .toast.purple { border-color: rgba(168, 85, 247, 0.65); color: #e9d5ff; }
+    .toast.emerald { border-color: rgba(16, 185, 129, 0.65); color: #a7f3d0; }
+    .toast.red { border-color: rgba(239, 68, 68, 0.65); color: #fecaca; }
+
+    .sys-footer {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      font-family: var(--mono); font-size: 11px; color: var(--dim); padding: 0 4px;
+    }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 pb-12">
+<body>
+  <div class="app-wrap">
 
-  <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6 space-y-5">
-
-    <!-- Top System Header -->
-    <header class="sys-panel rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg border border-cyan-400/70 bg-cyan-500/10 flex items-center justify-center shadow-[0_0_15px_rgba(34,211,238,0.25)]">
-          <svg class="w-5 h-5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <!-- Header -->
+    <header class="panel sys-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
           </svg>
         </div>
         <div>
-          <div class="font-mono text-sm sm:text-base font-extrabold tracking-[0.2em] text-cyan-300 glow-cyan-text leading-none">
-            THE SYSTEM
-          </div>
-          <div class="font-mono text-[10px] sm:text-xs text-slate-400 tracking-wider mt-1">
-            PERSONAL OS // SINGLE-USER PROTOCOL
-          </div>
+          <div class="brand-title">THE SYSTEM</div>
+          <div class="brand-sub">PERSONAL OS // SINGLE-USER PROTOCOL</div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-        <div class="px-3 py-1.5 rounded-lg bg-slate-900/80 border border-cyan-500/30 flex items-center gap-2">
-          <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Reset In</span>
-          <span id="midnight-timer" class="font-mono text-xs sm:text-sm font-bold text-cyan-300 tabular-nums">00:00:00</span>
+      <div class="header-pills">
+        <div class="pill">
+          <span class="muted" style="font-size:10px;">RESET</span>
+          <strong id="midnight-timer" class="text-cyan">00:00:00</strong>
         </div>
-        <div class="px-3 py-1.5 rounded-lg bg-slate-900/80 border border-amber-500/40 flex items-center gap-2">
-          <span class="text-amber-400 text-xs">🔥</span>
-          <span class="font-mono text-xs sm:text-sm font-bold text-amber-300"><span id="header-streak">0</span>D</span>
-          <span id="header-multiplier" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/30">1.0x</span>
+        <div class="pill pill-amber">
+          <span>🔥</span>
+          <strong id="header-streak">0D</strong>
+          <span id="header-multiplier" class="badge">1.0x</span>
+        </div>
+        <div class="pill pill-gold">
+          <span>🪙</span>
+          <strong id="header-gold">0 G</strong>
         </div>
       </div>
     </header>
 
-    <!-- 3-Tab Navigation -->
-    <nav class="sys-panel rounded-xl p-1.5 flex gap-1.5" aria-label="Main Navigation">
-      <button type="button" data-tab="dashboard" class="sys-tab-btn flex-1 font-mono text-xs font-bold py-2.5 px-3 rounded-lg bg-cyan-500/20 text-cyan-200 border border-cyan-400/60 shadow-[0_0_12px_rgba(34,211,238,0.2)] transition whitespace-nowrap">
-        ⚔️ Dashboard
-      </button>
-      <button type="button" data-tab="calendar" class="sys-tab-btn flex-1 font-mono text-xs font-bold py-2.5 px-3 rounded-lg bg-transparent text-slate-400 border border-transparent hover:text-cyan-200 hover:bg-slate-800/60 transition whitespace-nowrap">
-        📅 Calendar
-      </button>
-      <button type="button" data-tab="settings" class="sys-tab-btn flex-1 font-mono text-xs font-bold py-2.5 px-3 rounded-lg bg-transparent text-slate-400 border border-transparent hover:text-cyan-200 hover:bg-slate-800/60 transition whitespace-nowrap">
-        ⚙️ Settings &amp; Data
-      </button>
+    <!-- 4-Tab Navigation -->
+    <nav class="panel tab-nav" aria-label="Main Navigation">
+      <button type="button" class="tab-btn active" data-tab="dashboard">⚔️ Dashboard</button>
+      <button type="button" class="tab-btn" data-tab="shop">🛒 Shop</button>
+      <button type="button" class="tab-btn" data-tab="calendar">📅 Calendar</button>
+      <button type="button" class="tab-btn" data-tab="settings">⚙️ Settings</button>
     </nav>
 
     <!-- TAB 1: DASHBOARD -->
-    <div id="tab-dashboard" class="tab-panel space-y-5">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <div id="tab-dashboard" class="tab-panel" style="display:flex; flex-direction:column; gap:16px;">
+      <div class="dash-grid">
 
-        <!-- LEFT: Hunter Status Window -->
-        <section class="lg:col-span-5 space-y-5">
-          <div class="sys-panel rounded-2xl p-4 sm:p-5 relative overflow-hidden">
-            <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-cyan-400 rounded-tl-xl pointer-events-none"></div>
-            <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-cyan-400 rounded-tr-xl pointer-events-none"></div>
-            <div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-cyan-400 rounded-bl-xl pointer-events-none"></div>
-            <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-cyan-400 rounded-br-xl pointer-events-none"></div>
+        <!-- Status Window -->
+        <section class="panel">
+          <div class="flex-between" style="align-items:flex-start;">
+            <div style="flex:1; min-width:0;">
+              <div class="eyebrow">Status Window</div>
+              <input id="hunter-name-input" type="text" maxlength="24" class="name-input" value="Player" aria-label="Hunter Name" />
+              <div id="hunter-title" class="mono text-purple" style="font-size:12px; margin-top:2px;">&lt;Awakened Novice&gt;</div>
+            </div>
+            <div id="rank-badge" class="rank-badge">
+              <span class="mono muted" style="font-size:9px; letter-spacing:0.15em;">RANK</span>
+              <span id="rank-letter" class="rl text-cyan">E</span>
+            </div>
+          </div>
 
-            <div class="flex items-start justify-between gap-3 mb-4">
-              <div class="min-w-0 flex-1">
-                <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-400/90 mb-1">Status Window</div>
-                <input
-                  id="hunter-name-input"
-                  type="text"
-                  maxlength="24"
-                  aria-label="Hunter Name"
-                  class="bg-transparent border-b border-transparent hover:border-cyan-500/40 focus:border-cyan-400 focus:outline-none font-mono text-xl sm:text-2xl font-bold text-white w-full transition-colors"
-                  value="Player"
-                />
-                <div id="hunter-title" class="font-mono text-xs text-purple-300 mt-1 tracking-wide">&lt;Awakened Novice&gt;</div>
+          <div class="xp-box">
+            <div class="flex-between" style="margin-bottom:8px;">
+              <div class="mono">
+                <span class="muted" style="font-size:11px;">LVL</span>
+                <strong id="hunter-level" style="font-size:26px; color:#fff; margin-left:4px;">1</strong>
               </div>
-              <div class="text-right shrink-0">
-                <div id="rank-badge" class="inline-flex flex-col items-center justify-center w-16 h-16 rounded-xl border-2 border-cyan-400/70 bg-cyan-500/10 shadow-[0_0_18px_rgba(34,211,238,0.25)]">
-                  <span class="font-mono text-[9px] uppercase tracking-widest text-slate-300">Rank</span>
-                  <span id="rank-letter" class="font-mono text-3xl font-extrabold text-cyan-300 glow-cyan-text leading-none">E</span>
-                </div>
+              <div class="mono text-cyan" style="font-size:12px;">
+                <span id="xp-current">0</span> / <span id="xp-needed">100</span> XP
               </div>
             </div>
-
-            <!-- Level & XP Bar -->
-            <div class="bg-slate-950/70 rounded-xl p-3.5 border border-slate-800/80 mb-4">
-              <div class="flex items-baseline justify-between mb-2">
-                <div class="font-mono">
-                  <span class="text-xs text-slate-400 uppercase tracking-wider mr-1">LVL</span>
-                  <span id="hunter-level" class="text-2xl sm:text-3xl font-extrabold text-white">1</span>
-                </div>
-                <div class="font-mono text-xs text-cyan-300">
-                  <span id="xp-current">0</span> / <span id="xp-needed">100</span> XP
-                </div>
-              </div>
-              <div class="w-full h-3.5 bg-slate-900 rounded-full overflow-hidden border border-slate-700/70 relative">
-                <div id="xp-bar-fill" class="xp-fill h-full rounded-full" style="width: 0%;"></div>
-              </div>
-              <div id="xp-lock-banner" class="hidden mt-3 px-3 py-2 rounded-lg bg-purple-500/15 border border-purple-400/60 flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-purple-400 animate-ping"></span>
-                  <span class="font-mono text-[11px] font-bold tracking-wider text-purple-200 uppercase">Rank-Up Exam Required</span>
-                </div>
-                <button type="button" id="scroll-to-gate-btn" class="font-mono text-[10px] px-2 py-1 rounded bg-purple-500/30 hover:bg-purple-500/50 text-purple-100 border border-purple-400/50 transition">
-                  VIEW GATE
-                </button>
-              </div>
+            <div class="bar-track">
+              <div id="xp-bar-fill" class="bar-fill" style="width:0%;"></div>
             </div>
-
-            <!-- Core Attributes -->
-            <div>
-              <div class="flex items-center justify-between mb-2.5">
-                <h2 class="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">Core Attributes</h2>
-                <button type="button" id="dashboard-edit-stats-btn" class="font-mono text-[10px] px-2 py-0.5 rounded bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-400/40 transition flex items-center gap-1">
-                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                  </svg>
-                  Edit
-                </button>
-              </div>
-              <div id="stats-container" class="space-y-2.5"></div>
+            <div id="xp-lock-banner" class="hidden" style="margin-top:10px; padding:8px 10px; border-radius:8px; background:rgba(168,85,247,0.16); border:1px solid rgba(192,132,252,0.6); display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span class="mono text-purple" style="font-size:11px; font-weight:700;">RANK-UP EXAM REQUIRED</span>
+              <button type="button" id="scroll-to-gate-btn" class="btn btn-purple btn-sm">VIEW GATE</button>
             </div>
+          </div>
 
-            <!-- Summary Footer -->
-            <div class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-slate-800/80 text-center">
-              <div class="bg-slate-950/50 rounded-lg p-2 border border-slate-800/60">
-                <div class="font-mono text-[10px] text-slate-400 uppercase">Total XP</div>
-                <div id="stat-total-xp" class="font-mono text-sm font-bold text-cyan-300 mt-0.5">0</div>
-              </div>
-              <div class="bg-slate-950/50 rounded-lg p-2 border border-slate-800/60">
-                <div class="font-mono text-[10px] text-slate-400 uppercase">Quests Done</div>
-                <div id="stat-total-quests" class="font-mono text-sm font-bold text-emerald-300 mt-0.5">0</div>
-              </div>
-              <div class="bg-slate-950/50 rounded-lg p-2 border border-slate-800/60">
-                <div class="font-mono text-[10px] text-slate-400 uppercase">Best Streak</div>
-                <div id="stat-best-streak" class="font-mono text-sm font-bold text-amber-300 mt-0.5">0D</div>
-              </div>
+          <div class="flex-between" style="margin-bottom:8px;">
+            <span class="eyebrow" style="margin:0;">Core Attributes</span>
+            <button type="button" id="dashboard-edit-stats-btn" class="btn btn-cyan-soft btn-sm">Edit</button>
+          </div>
+          <div id="stats-container"></div>
+
+          <div class="mini-stats">
+            <div class="mini-stat-box">
+              <div class="mono dim" style="font-size:9px;">TOTAL XP</div>
+              <div id="stat-total-xp" class="mono text-cyan" style="font-weight:700; font-size:13px;">0</div>
+            </div>
+            <div class="mini-stat-box">
+              <div class="mono dim" style="font-size:9px;">QUESTS</div>
+              <div id="stat-total-quests" class="mono text-emerald" style="font-weight:700; font-size:13px;">0</div>
+            </div>
+            <div class="mini-stat-box">
+              <div class="mono dim" style="font-size:9px;">BEST STREAK</div>
+              <div id="stat-best-streak" class="mono text-gold" style="font-weight:700; font-size:13px;">0D</div>
             </div>
           </div>
         </section>
 
-        <!-- RIGHT: Daily Quests -->
-        <section class="lg:col-span-7 space-y-5">
-          <div class="sys-panel rounded-2xl p-4 sm:p-5">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div>
-                <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-400/90">Daily Quest Protocol</div>
-                <h2 class="font-mono text-lg sm:text-xl font-bold text-white mt-0.5">Active Quests</h2>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-2">
-                <label class="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-300 bg-slate-900/70 px-2.5 py-2 rounded-lg border border-slate-700/70 cursor-pointer select-none">
-                  <input id="show-all-quests-toggle" type="checkbox" class="accent-cyan-400 w-3.5 h-3.5 rounded" />
-                  <span>Show All Quests</span>
-                </label>
-                <button type="button" id="reset-day-btn" class="font-mono text-xs px-3 py-2 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-600/50 transition active:scale-95">
-                  Reset Day
-                </button>
-              </div>
+        <!-- Daily Quests -->
+        <section class="panel">
+          <div class="flex-between">
+            <div>
+              <div class="eyebrow">Daily Quest Protocol</div>
+              <h2 class="sec-title">Active Quests</h2>
             </div>
-
-            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-3 px-1">
-              <span>Today: <span id="today-day-label" class="text-cyan-300 font-bold">Today</span></span>
-              <span id="quest-filter-note" class="text-slate-500">Showing scheduled quests</span>
+            <div class="row">
+              <label class="day-chip">
+                <input id="show-all-quests-toggle" type="checkbox" />
+                <span>Show All</span>
+              </label>
+              <button type="button" id="reset-day-btn" class="btn btn-sm">Reset Day</button>
             </div>
-
-            <!-- All-Clear Bonus Banner -->
-            <div id="all-clear-banner" class="mb-4 p-3 rounded-xl border border-slate-700/70 bg-slate-950/60 flex flex-wrap items-center justify-between gap-2 transition-all">
-              <div class="flex items-center gap-2.5">
-                <div class="w-7 h-7 rounded-lg bg-slate-800 border border-slate-600 flex items-center justify-center text-sm">🎁</div>
-                <div>
-                  <div class="font-mono text-xs font-bold text-slate-200">Daily All-Clear Bonus</div>
-                  <div id="all-clear-subtext" class="text-[11px] text-slate-400">
-                    Complete all quests scheduled for today to claim <span class="font-mono text-cyan-300">+50 XP</span>.
-                  </div>
-                </div>
-              </div>
-              <div id="all-clear-progress" class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-slate-300">
-                0 / 0
-              </div>
-            </div>
-
-            <!-- Quests List -->
-            <div id="quests-list" class="space-y-2.5"></div>
           </div>
+
+          <div class="flex-between mono dim" style="font-size:11px; margin-top:8px;">
+            <span>Today: <strong id="today-day-label" class="text-cyan">Today</strong></span>
+            <span id="quest-filter-note">Scheduled quests</span>
+          </div>
+
+          <div id="all-clear-banner" class="all-clear-box">
+            <div>
+              <div class="mono" style="font-size:12px; font-weight:700;">🎁 Daily All-Clear Bonus</div>
+              <div id="all-clear-subtext" class="muted" style="font-size:11px;">Complete all quests today for bonus XP &amp; +50G.</div>
+            </div>
+            <div id="all-clear-progress" class="badge">0 / 0</div>
+          </div>
+
+          <div id="quests-list"></div>
         </section>
       </div>
 
-      <!-- RANK-UP EXAM / DUNGEON GATE -->
-      <section id="dungeon-gate-section" class="gate-panel rounded-2xl p-4 sm:p-6 relative overflow-hidden">
-        <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+      <!-- Rank-Up Exam / Dungeon Gate -->
+      <section id="dungeon-gate-section" class="gate-panel">
+        <div class="flex-between" style="align-items:flex-start; margin-bottom:14px;">
           <div>
-            <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-purple-300 mb-1">
-              <span class="w-2 h-2 rounded-full bg-purple-400"></span>
-              Dungeon Gate // Rank-Up Examination
-            </div>
-            <h2 id="gate-title" class="font-mono text-xl sm:text-2xl font-extrabold text-white glow-purple-text">E → D Rank Promotion Gate</h2>
-            <p id="gate-subtitle" class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">
-              Reach Level 9 (100% XP) to break the seal. Complete real-world proof objectives inside the time limit to ascend.
-            </p>
+            <div class="eyebrow text-purple">Dungeon Gate // Rank-Up Examination</div>
+            <h2 id="gate-title" class="sec-title" style="font-size:20px;">E → D Rank Promotion Gate</h2>
+            <p id="gate-subtitle" class="muted" style="font-size:13px; margin-top:4px;"></p>
           </div>
-          <div class="flex flex-col items-end gap-2 shrink-0">
-            <div id="gate-status-badge" class="font-mono text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-600 bg-slate-900/80 text-slate-300 uppercase tracking-wider">SEALED</div>
-            <div id="gate-timer-box" class="hidden font-mono text-sm font-bold text-purple-200 bg-purple-950/60 border border-purple-400/50 px-3 py-1.5 rounded-lg tabular-nums">
-              ⏱ <span id="gate-timer-text">24:00:00</span>
+          <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+            <span id="gate-status-badge" class="badge">SEALED</span>
+            <span id="gate-reward-badge" class="badge badge-gold">+200 G</span>
+            <div id="gate-timer-box" class="hidden mono text-purple" style="font-size:13px; font-weight:700; padding:4px 10px; border-radius:8px; background:rgba(88,28,135,0.45); border:1px solid rgba(192,132,252,0.5);">
+              ⏱ <span id="gate-timer-text">48:00:00</span>
             </div>
           </div>
         </div>
 
-        <div id="gate-objectives-container" class="space-y-3 mb-5"></div>
+        <div id="gate-objectives-container"></div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-purple-500/20">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button type="button" id="enter-exam-btn" class="font-mono text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 disabled:bg-slate-800 disabled:text-slate-500 disabled:border-slate-700 text-white border border-purple-400/70 shadow-[0_0_20px_rgba(168,85,247,0.3)] disabled:shadow-none transition active:scale-95">
-              Enter Exam Gate
-            </button>
-            <button type="button" id="clear-gate-btn" class="hidden font-mono text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 disabled:opacity-40 disabled:cursor-not-allowed text-white border border-cyan-300/60 shadow-[0_0_22px_rgba(34,211,238,0.35)] transition active:scale-95">
-              Clear Gate &amp; Rank Up
-            </button>
-            <button type="button" id="abandon-gate-btn" class="hidden font-mono text-xs px-4 py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/40 transition">
-              Abandon Gate (24h Cooldown)
-            </button>
+        <div class="flex-between" style="padding-top:12px; border-top:1px solid rgba(168,85,247,0.22); margin-top:10px;">
+          <div class="row">
+            <button type="button" id="enter-exam-btn" class="btn btn-purple">Enter Exam Gate</button>
+            <button type="button" id="clear-gate-btn" class="btn btn-cyan hidden">Clear Gate &amp; Rank Up</button>
+            <button type="button" id="abandon-gate-btn" class="btn btn-danger hidden">Abandon Gate</button>
           </div>
-          <button type="button" id="dev-force-unlock-btn" class="font-mono text-[11px] px-3 py-1.5 rounded-lg bg-slate-900/70 hover:bg-purple-500/20 text-slate-400 hover:text-purple-200 border border-slate-700 hover:border-purple-400/50 transition">
-            Force Unlock Exam
-          </button>
+          <button type="button" id="dev-force-unlock-btn" class="btn btn-sm">Force Unlock (Test)</button>
         </div>
       </section>
     </div>
 
-    <!-- TAB 2: CALENDAR -->
-    <div id="tab-calendar" class="tab-panel hidden space-y-5">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <section class="lg:col-span-8 sys-panel rounded-2xl p-4 sm:p-5">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <!-- TAB 2: SHOP -->
+    <div id="tab-shop" class="tab-panel hidden" style="display:flex; flex-direction:column; gap:16px;">
+      <section class="panel flex-between">
+        <div>
+          <div class="eyebrow text-gold">Reward Exchange</div>
+          <h2 class="sec-title">Hunter Shop</h2>
+          <p class="muted" style="font-size:12px; margin-top:2px;">Spend Gold earned from daily quests, All-Clear bonuses, and Rank-Up Exams.</p>
+        </div>
+        <div class="pill pill-gold" style="font-size:18px; padding:10px 16px;">
+          <span>🪙</span>
+          <strong id="shop-gold-balance">0 G</strong>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="eyebrow" style="margin-bottom:10px;">Available Rewards</div>
+        <div id="shop-items-grid" class="shop-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="flex-between" style="margin-bottom:10px;">
+          <div>
+            <div class="eyebrow">Inventory</div>
+            <h3 class="sec-title" style="font-size:16px;">Purchase History</h3>
+          </div>
+          <span id="inventory-count-badge" class="badge">0 items</span>
+        </div>
+        <div id="inventory-list"></div>
+      </section>
+    </div>
+
+    <!-- TAB 3: CALENDAR -->
+    <div id="tab-calendar" class="tab-panel hidden">
+      <div class="cal-grid-wrap">
+        <section class="panel">
+          <div class="flex-between" style="margin-bottom:12px;">
             <div>
-              <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-400/90">Consistency Matrix</div>
-              <h2 id="calendar-month-title" class="font-mono text-lg sm:text-xl font-bold text-white mt-0.5">Month Year</h2>
+              <div class="eyebrow">Consistency Matrix</div>
+              <h2 id="calendar-month-title" class="sec-title">Month Year</h2>
             </div>
-            <div class="flex items-center gap-2">
-              <button type="button" id="cal-prev-btn" class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-cyan-200 border border-slate-600/60 transition">&larr; Prev</button>
-              <button type="button" id="cal-today-btn" class="font-mono text-xs px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-400/50 transition">Today</button>
-              <button type="button" id="cal-next-btn" class="font-mono text-xs px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-cyan-200 border border-slate-600/60 transition">Next &rarr;</button>
+            <div class="row">
+              <button type="button" id="cal-prev-btn" class="btn btn-sm">&larr; Prev</button>
+              <button type="button" id="cal-today-btn" class="btn btn-cyan-soft btn-sm">Today</button>
+              <button type="button" id="cal-next-btn" class="btn btn-sm">Next &rarr;</button>
             </div>
           </div>
-
-          <div class="flex flex-wrap items-center gap-3 mb-4 text-[11px] font-mono text-slate-300">
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500/30 border border-emerald-400"></span>All Clear</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-cyan-500/25 border border-cyan-400"></span>Partial</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-red-500/20 border border-red-400/70"></span>Missed</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-800/80 border border-slate-700"></span>No Quests</span>
+          <div class="row mono muted" style="font-size:11px; margin-bottom:10px;">
+            <span class="badge badge-emerald">All Clear</span>
+            <span class="badge" style="border-color:rgba(34,211,238,0.6); color:#a5f3fc;">Partial</span>
+            <span class="badge badge-red">Missed</span>
           </div>
-
-          <div class="grid grid-cols-7 gap-1.5 text-center font-mono text-[10px] sm:text-xs text-slate-400 uppercase mb-1.5">
+          <div class="cal-weekdays">
             <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
           </div>
-          <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+          <div id="calendar-grid" class="cal-days"></div>
         </section>
 
-        <aside class="lg:col-span-4 sys-panel rounded-2xl p-4 sm:p-5">
-          <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-purple-300 mb-1">Daily Log Snapshot</div>
-          <h3 id="cal-detail-date" class="font-mono text-lg font-bold text-white mb-3">Select a Day</h3>
-          <div id="cal-detail-content" class="space-y-3 text-xs text-slate-300">
-            <p class="text-slate-400 font-mono">Click any day on the calendar to inspect completed quests, XP earned, and bonus status.</p>
-          </div>
+        <aside class="panel">
+          <div class="eyebrow text-purple">Daily Log Snapshot</div>
+          <h3 id="cal-detail-date" class="sec-title" style="font-size:16px; margin-bottom:10px;">Select a Day</h3>
+          <div id="cal-detail-content" class="muted" style="font-size:12px;">Click any day to view XP, Gold, and completed quests.</div>
         </aside>
       </div>
     </div>
 
-    <!-- TAB 3: SETTINGS & DATA -->
-    <div id="tab-settings" class="tab-panel hidden space-y-5">
+    <!-- TAB 4: SETTINGS & DATA -->
+    <div id="tab-settings" class="tab-panel hidden" style="display:flex; flex-direction:column; gap:16px;">
 
       <!-- Core Attributes Manager -->
-      <section id="core-attributes-manager-card" class="sys-panel rounded-2xl p-4 sm:p-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <section id="core-attributes-manager-card" class="panel">
+        <div class="flex-between" style="margin-bottom:12px;">
           <div>
-            <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-purple-300">Customize &amp; Override</div>
-            <h2 class="font-mono text-lg sm:text-xl font-bold text-white">Core Attributes Manager</h2>
+            <div class="eyebrow text-purple">Customize &amp; Override</div>
+            <h2 class="sec-title">Core Attributes Manager</h2>
           </div>
-          <span class="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-400">Rename Codes &amp; Labels</span>
+          <span class="badge">Rename Codes &amp; Labels</span>
         </div>
-        <form id="attributes-manager-form" class="space-y-4">
-          <div id="attributes-manager-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
-            <p class="font-mono text-[11px] text-slate-400">Changes update Dashboard bars, Quest badges, and Quest dropdowns immediately.</p>
-            <button type="submit" class="w-full sm:w-auto font-mono text-xs font-bold px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white border border-purple-400/60 shadow-[0_0_16px_rgba(168,85,247,0.25)] transition">
-              Save Attributes
-            </button>
+        <form id="attributes-manager-form">
+          <div id="attributes-manager-grid" class="grid-3"></div>
+          <div class="flex-between" style="margin-top:12px; padding-top:10px; border-top:1px solid #1e293b;">
+            <span class="mono dim" style="font-size:11px;">Updates Dashboard, Quest badges, and dropdowns immediately.</span>
+            <button type="submit" class="btn btn-purple">Save Attributes</button>
           </div>
         </form>
       </section>
 
-      <!-- Quest Manager -->
-      <section class="sys-panel rounded-2xl p-4 sm:p-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <!-- Rank-Up Exam Editor -->
+      <section class="panel">
+        <div class="flex-between" style="margin-bottom:12px;">
           <div>
-            <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-400/90">Quest Architecture</div>
-            <h2 class="font-mono text-lg sm:text-xl font-bold text-white">Quest Manager</h2>
+            <div class="eyebrow text-purple">Dungeon Gate Editor</div>
+            <h2 class="sec-title">Rank-Up Exam Editor</h2>
           </div>
-          <button type="button" id="mgr-new-quest-btn" class="font-mono text-xs font-bold px-4 py-2 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/50 transition">
-            + Add New Quest
-          </button>
+          <div style="min-width:160px;">
+            <select id="exam-editor-select" class="select mono" aria-label="Select Rank Jump">
+              <option value="D">E → D Rank</option>
+              <option value="C">D → C Rank</option>
+              <option value="B">C → B Rank</option>
+              <option value="A">B → A Rank</option>
+              <option value="S">A → S Rank</option>
+            </select>
+          </div>
         </div>
-
-        <form id="mgr-quest-form" class="hidden mb-5 p-4 rounded-xl bg-slate-950/85 border border-cyan-500/40 space-y-3">
-          <input type="hidden" id="mgr-quest-id" />
-          <div class="font-mono text-xs uppercase tracking-wider text-cyan-300" id="mgr-form-title">Create Quest</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <div class="sm:col-span-2">
-              <label class="block text-[11px] font-mono text-slate-400 mb-1">Quest Title</label>
-              <input id="mgr-quest-title" type="text" required placeholder="e.g., Gym Workout" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white" />
+        <form id="exam-editor-form" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="grid-3">
+            <div>
+              <label class="label" for="exam-edit-timer">Timer (Hours)</label>
+              <input id="exam-edit-timer" type="number" min="1" max="720" class="input mono" required />
             </div>
             <div>
-              <label class="block text-[11px] font-mono text-slate-400 mb-1">Tier</label>
-              <select id="mgr-quest-tier" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm text-white">
-                <option value="Small">Small</option>
-                <option value="Medium">Medium</option>
-                <option value="Boss">Boss</option>
+              <label class="label" for="exam-edit-cooldown">Cooldown (Hours)</label>
+              <input id="exam-edit-cooldown" type="number" min="1" max="720" class="input mono" required />
+            </div>
+            <div>
+              <label class="label" for="exam-edit-gold">Gold Reward</label>
+              <input id="exam-edit-gold" type="number" min="0" max="100000" class="input mono" required />
+            </div>
+          </div>
+          <div id="exam-editor-tests" class="grid-2"></div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="submit" class="btn btn-purple">Save Exam</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Shop Manager -->
+      <section class="panel">
+        <div class="flex-between" style="margin-bottom:12px;">
+          <div>
+            <div class="eyebrow text-gold">Reward Catalog</div>
+            <h2 class="sec-title">Shop Manager</h2>
+          </div>
+          <button type="button" id="shop-mgr-new-btn" class="btn btn-gold btn-sm">+ Add Shop Item</button>
+        </div>
+
+        <form id="shop-mgr-form" class="sub-card hidden" style="margin-bottom:12px;">
+          <input type="hidden" id="shop-mgr-id" />
+          <div id="shop-mgr-form-title" class="eyebrow text-gold" style="margin-bottom:8px;">Create Shop Item</div>
+          <div class="grid-3">
+            <div>
+              <label class="label" for="shop-mgr-name">Item Name</label>
+              <input id="shop-mgr-name" type="text" class="input" required placeholder="e.g., Rest Day Token" />
+            </div>
+            <div>
+              <label class="label" for="shop-mgr-cost">Gold Cost</label>
+              <input id="shop-mgr-cost" type="number" min="1" max="100000" class="input mono" required value="100" />
+            </div>
+            <div>
+              <label class="label" for="shop-mgr-cat">Category</label>
+              <input id="shop-mgr-cat" type="text" class="input" required placeholder="Leisure / Recovery / Treat" />
+            </div>
+          </div>
+          <div style="margin-top:8px;">
+            <label class="label" for="shop-mgr-desc">Description</label>
+            <input id="shop-mgr-desc" type="text" class="input" placeholder="Short description of the reward..." />
+          </div>
+          <div class="row" style="justify-content:flex-end; margin-top:10px;">
+            <button type="button" id="shop-mgr-cancel-btn" class="btn btn-sm">Cancel</button>
+            <button type="submit" class="btn btn-gold btn-sm">Save Item</button>
+          </div>
+        </form>
+
+        <div id="shop-mgr-list"></div>
+      </section>
+
+      <!-- Daily Quest Manager -->
+      <section class="panel">
+        <div class="flex-between" style="margin-bottom:12px;">
+          <div>
+            <div class="eyebrow">Quest Architecture</div>
+            <h2 class="sec-title">Daily Quest Manager</h2>
+          </div>
+          <button type="button" id="mgr-new-quest-btn" class="btn btn-cyan-soft btn-sm">+ Add Quest</button>
+        </div>
+
+        <form id="mgr-quest-form" class="sub-card hidden" style="margin-bottom:12px;">
+          <input type="hidden" id="mgr-quest-id" />
+          <div id="mgr-form-title" class="eyebrow" style="margin-bottom:8px;">Create Quest</div>
+          <div class="grid-3">
+            <div>
+              <label class="label" for="mgr-quest-title">Quest Title</label>
+              <input id="mgr-quest-title" type="text" class="input" required placeholder="e.g., Gym Workout" />
+            </div>
+            <div>
+              <label class="label" for="mgr-quest-tier">Tier (E–S)</label>
+              <select id="mgr-quest-tier" class="select mono">
+                <option value="E">E-Tier</option>
+                <option value="D">D-Tier</option>
+                <option value="C">C-Tier</option>
+                <option value="B">B-Tier</option>
+                <option value="A">A-Tier</option>
+                <option value="S">S-Tier</option>
               </select>
             </div>
             <div>
-              <label class="block text-[11px] font-mono text-slate-400 mb-1">XP Reward</label>
-              <input id="mgr-quest-xp" type="number" min="5" max="1000" value="50" required class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm font-mono text-white" />
+              <label class="label" for="mgr-quest-xp">XP Reward</label>
+              <input id="mgr-quest-xp" type="number" min="5" max="2000" value="50" class="input mono" required />
             </div>
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="block text-[11px] font-mono text-slate-400 mb-1">Attribute</label>
-                <select id="mgr-quest-stat" class="w-full px-2 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm font-mono text-white"></select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-mono text-slate-400 mb-1">Stat Gain</label>
-                <input id="mgr-quest-stat-gain" type="number" min="1" max="25" value="2" required class="w-full px-2 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm font-mono text-white" />
-              </div>
+            <div>
+              <label class="label" for="mgr-quest-gold">Gold Reward</label>
+              <input id="mgr-quest-gold" type="number" min="0" max="5000" value="15" class="input mono" required />
+            </div>
+            <div>
+              <label class="label" for="mgr-quest-stat">Attribute</label>
+              <select id="mgr-quest-stat" class="select mono"></select>
+            </div>
+            <div>
+              <label class="label" for="mgr-quest-stat-gain">Stat Gain</label>
+              <input id="mgr-quest-stat-gain" type="number" min="1" max="50" value="2" class="input mono" required />
             </div>
           </div>
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label class="text-[11px] font-mono text-slate-400">Scheduled Days (Select none or all for Every Day)</label>
-              <button type="button" id="mgr-select-everyday-btn" class="font-mono text-[10px] text-cyan-300 hover:underline">Every Day</button>
+          <div style="margin-top:10px;">
+            <div class="flex-between" style="margin-bottom:6px;">
+              <span class="label" style="margin:0;">Scheduled Days</span>
+              <button type="button" id="mgr-select-everyday-btn" class="btn btn-sm">Every Day</button>
             </div>
-            <div id="mgr-days-checkboxes" class="flex flex-wrap gap-2"></div>
+            <div id="mgr-days-checkboxes" class="row"></div>
           </div>
-          <div class="flex justify-end gap-2 pt-1">
-            <button type="button" id="mgr-cancel-btn" class="font-mono text-xs px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">Cancel</button>
-            <button type="submit" class="font-mono text-xs px-5 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition">Save Quest</button>
+          <div class="row" style="justify-content:flex-end; margin-top:10px;">
+            <button type="button" id="mgr-cancel-btn" class="btn btn-sm">Cancel</button>
+            <button type="submit" class="btn btn-cyan btn-sm">Save Quest</button>
           </div>
         </form>
 
-        <div id="mgr-quests-list" class="space-y-2.5"></div>
-      </section>
-
-      <!-- Progression Tuning -->
-      <section class="sys-panel rounded-2xl p-4 sm:p-5">
-        <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-400/90 mb-1">System Parameters</div>
-        <h2 class="font-mono text-lg sm:text-xl font-bold text-white mb-4">Progression &amp; XP Curve Tuning</h2>
-        <form id="system-settings-form" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label class="block font-mono text-[11px] text-slate-400 mb-1">XP Curve Base (Default 100)</label>
-            <input id="setting-base-xp" type="number" min="20" max="1000" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm font-mono text-white" />
-          </div>
-          <div>
-            <label class="block font-mono text-[11px] text-slate-400 mb-1">XP Curve Exponent (Default 1.3)</label>
-            <input id="setting-xp-exp" type="number" step="0.05" min="1.0" max="2.5" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm font-mono text-white" />
-          </div>
-          <div>
-            <label class="block font-mono text-[11px] text-slate-400 mb-1">Daily All-Clear Bonus XP</label>
-            <input id="setting-all-clear-xp" type="number" min="0" max="500" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-sm font-mono text-white" />
-          </div>
-          <div class="sm:col-span-3 flex justify-end">
-            <button type="submit" class="w-full sm:w-auto font-mono text-xs font-bold px-6 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition">
-              Save Progression Rules
-            </button>
-          </div>
-        </form>
+        <div id="mgr-quests-list"></div>
       </section>
 
       <!-- Data Management -->
-      <section class="sys-panel rounded-2xl p-4 sm:p-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <section class="panel">
+        <div class="flex-between" style="margin-bottom:10px;">
           <div>
-            <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-400/90">Lightweight Local Storage</div>
-            <h2 class="font-mono text-lg font-bold text-white">Data Management &amp; Backups</h2>
+            <div class="eyebrow">Local Storage</div>
+            <h2 class="sec-title">Data Management &amp; Backups</h2>
           </div>
-          <span id="data-size-badge" class="font-mono text-xs px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/40 text-emerald-200">0 KB stored</span>
+          <span id="data-size-badge" class="badge badge-emerald">0 KB</span>
         </div>
-        <p class="text-xs text-slate-400 mb-4">
-          All stats, quests, and calendar logs are stored locally as plain text (~a few KB). Export a JSON backup periodically so you can restore anytime or switch devices.
+        <p class="muted" style="font-size:12px; margin-bottom:12px;">
+          Everything saves locally in your browser. Export a JSON backup periodically so you can restore anytime or move between devices.
         </p>
-        <div class="flex flex-wrap items-center gap-3">
-          <button type="button" id="export-json-btn" class="font-mono text-xs font-bold px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-cyan-200 border border-cyan-500/40 transition">
-            Export JSON Backup
-          </button>
-          <label class="font-mono text-xs font-bold px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-600/60 cursor-pointer transition">
+        <div class="row">
+          <button type="button" id="export-json-btn" class="btn btn-cyan-soft">Export JSON Backup</button>
+          <label class="btn" style="cursor:pointer;">
             Import JSON Restore
             <input id="import-json-input" type="file" accept="application/json" class="hidden" />
           </label>
-          <button type="button" id="reset-all-btn" class="font-mono text-xs font-bold px-4 py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/40 transition ml-auto">
-            Reset All Progress
-          </button>
+          <button type="button" id="reset-all-btn" class="btn btn-danger" style="margin-left:auto;">Reset All Progress</button>
         </div>
       </section>
     </div>
 
-    <!-- Subtle Storage Footer -->
-    <footer class="px-2 flex items-center justify-between text-[11px] font-mono text-slate-500">
-      <div class="flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-        <span id="storage-status-text">Auto-saved locally</span>
-      </div>
-      <span>Photo-free Lightweight Mode</span>
+    <footer class="sys-footer">
+      <span id="storage-status-text">● Auto-saved locally</span>
+      <span>Photo-free Lightweight Mode // Zero Dependencies</span>
     </footer>
   </div>
 
   <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none px-2"></div>
+  <div id="toast-container" class="toast-wrap"></div>
 
   <!-- Celebration Modal -->
-  <div id="celebration-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="animate-modal-pop sys-panel rounded-2xl max-w-sm w-full p-6 text-center">
-      <div class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400 mb-2" id="modal-eyebrow">System Notification</div>
-      <h3 class="font-mono text-3xl font-extrabold text-white glow-cyan-text mb-2" id="modal-title">LEVEL UP!</h3>
-      <p class="text-sm text-slate-300 mb-5" id="modal-message">You have grown stronger.</p>
-      <div id="modal-badge-area" class="mb-6 flex justify-center"></div>
-      <button type="button" id="modal-close-btn" class="w-full font-mono text-sm font-bold py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition">
-        ACKNOWLEDGE
-      </button>
+  <div id="celebration-modal" class="modal-backdrop hidden">
+    <div class="panel modal-box">
+      <div id="modal-eyebrow" class="eyebrow" style="margin-bottom:6px;">System Notification</div>
+      <h3 id="modal-title" class="sec-title" style="font-size:26px; margin-bottom:8px;">LEVEL UP!</h3>
+      <p id="modal-message" class="muted" style="font-size:14px; margin-bottom:16px;"></p>
+      <div id="modal-badge-area" style="margin-bottom:16px;"></div>
+      <button type="button" id="modal-close-btn" class="btn btn-cyan" style="width:100%;">ACKNOWLEDGE</button>
     </div>
   </div>
 
-  <!-- Confirmation Modal -->
-  <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="animate-modal-pop sys-panel rounded-2xl max-w-sm w-full p-5">
-      <h3 class="font-mono text-base font-bold text-white mb-2" id="confirm-title">Confirm Action</h3>
-      <p class="text-sm text-slate-300 mb-5" id="confirm-message">Are you sure?</p>
-      <div class="flex justify-end gap-2">
-        <button type="button" id="confirm-cancel-btn" class="font-mono text-xs px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">Cancel</button>
-        <button type="button" id="confirm-ok-btn" class="font-mono text-xs px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold transition">Confirm</button>
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="modal-backdrop hidden">
+    <div class="panel modal-box" style="text-align:left;">
+      <h3 id="confirm-title" class="sec-title" style="font-size:16px; margin-bottom:8px;">Confirm Action</h3>
+      <p id="confirm-message" class="muted" style="font-size:13px; margin-bottom:16px;"></p>
+      <div class="row" style="justify-content:flex-end;">
+        <button type="button" id="confirm-cancel-btn" class="btn btn-sm">Cancel</button>
+        <button type="button" id="confirm-ok-btn" class="btn btn-danger btn-sm">Confirm</button>
       </div>
     </div>
   </div>
@@ -538,110 +919,47 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // =========================================================================
-      // SAFE STORAGE WRAPPER (localStorage with in-memory fallback)
+      // SAFE STORAGE (localStorage with in-memory fallback)
       // =========================================================================
       const STORAGE_KEY = 'solo_leveling_system_v2';
       let memoryStore = null;
       let usingMemoryFallback = false;
 
       function safeGetItem(key) {
-        try {
-          return window.localStorage.getItem(key);
-        } catch (err) {
-          usingMemoryFallback = true;
-          return memoryStore;
-        }
+        try { return window.localStorage.getItem(key); }
+        catch (err) { usingMemoryFallback = true; return memoryStore; }
       }
-
       function safeSetItem(key, val) {
-        try {
-          window.localStorage.setItem(key, val);
-          return true;
-        } catch (err) {
-          usingMemoryFallback = true;
-          memoryStore = val;
-          return false;
-        }
+        try { window.localStorage.setItem(key, val); return true; }
+        catch (err) { usingMemoryFallback = true; memoryStore = val; return false; }
       }
-
       function safeRemoveItem(key) {
-        try {
-          window.localStorage.removeItem(key);
-        } catch (err) {
-          usingMemoryFallback = true;
-          memoryStore = null;
-        }
+        try { window.localStorage.removeItem(key); }
+        catch (err) { usingMemoryFallback = true; memoryStore = null; }
       }
 
       // =========================================================================
-      // CONSTANTS & STARTER ROUTINE
+      // CONSTANTS & STARTER DEFAULTS
       // =========================================================================
       const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
       const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const ALL_CLEAR_GOLD = 50;
 
       const RANK_CONFIG = [
-        { rank: 'E', minLvl: 1, maxLvl: 9, title: 'Awakened Novice', color: 'text-cyan-300', border: 'border-cyan-400/70' },
-        { rank: 'D', minLvl: 10, maxLvl: 19, title: 'Iron-Willed Hunter', color: 'text-emerald-300', border: 'border-emerald-400/70' },
-        { rank: 'C', minLvl: 20, maxLvl: 34, title: 'Relentless Vanguard', color: 'text-sky-300', border: 'border-sky-400/70' },
-        { rank: 'B', minLvl: 35, maxLvl: 49, title: 'Ascendant Striker', color: 'text-indigo-300', border: 'border-indigo-400/70' },
-        { rank: 'A', minLvl: 50, maxLvl: 74, title: 'Elite Sovereign', color: 'text-purple-300', border: 'border-purple-400/70' },
-        { rank: 'S', minLvl: 75, maxLvl: 999, title: 'Shadow Monarch', color: 'text-amber-300', border: 'border-amber-400/80' }
+        { rank: 'E', next: 'D', minLvl: 1, maxLvl: 9, title: 'Awakened Novice', color: '#67e8f9', border: 'rgba(34,211,238,0.7)' },
+        { rank: 'D', next: 'C', minLvl: 10, maxLvl: 19, title: 'Iron-Willed Hunter', color: '#6ee7b7', border: 'rgba(16,185,129,0.7)' },
+        { rank: 'C', next: 'B', minLvl: 20, maxLvl: 34, title: 'Relentless Vanguard', color: '#7dd3fc', border: 'rgba(56,189,248,0.7)' },
+        { rank: 'B', next: 'A', minLvl: 35, maxLvl: 49, title: 'Ascendant Striker', color: '#a5b4fc', border: 'rgba(129,140,248,0.7)' },
+        { rank: 'A', next: 'S', minLvl: 50, maxLvl: 74, title: 'Elite Sovereign', color: '#d8b4fe', border: 'rgba(168,85,247,0.7)' },
+        { rank: 'S', next: null, minLvl: 75, maxLvl: 999, title: 'Shadow Monarch', color: '#fde047', border: 'rgba(251,191,36,0.85)' }
       ];
 
-      const EXAM_CONFIG = {
-        E: {
-          title: 'E → D Rank Promotion Gate',
-          durationHours: 24,
-          subtitle: 'Consistency & Baseline Check. Prove you can hold a clean streak and execute under focus.',
-          objectives: [
-            { id: 'e1', label: '7-Day Clean Streak OR 3h Deep Focus Session', placeholder: 'Log streak days or focus hours completed...' },
-            { id: 'e2', label: 'Physical Baseline (e.g., 25 unbroken push-ups or 5km walk/run)', placeholder: 'Exact reps, distance, or time taken...' }
-          ]
-        },
-        D: {
-          title: 'D → C Rank Promotion Gate',
-          durationHours: 168,
-          subtitle: 'Output Check. Complete a measurable real-life milestone within 7 days.',
-          objectives: [
-            { id: 'd1', label: 'Complete a 4-week workout/habit block', placeholder: 'Summarize sessions completed or PRs hit...' },
-            { id: 'd2', label: 'Ship a study module, project feature, or skill checkpoint', placeholder: 'Paste link, chapter count, or reflection...' }
-          ]
-        },
-        C: {
-          title: 'C → B Rank Promotion Gate',
-          durationHours: 168,
-          subtitle: 'Pressure Test. Execute a high-intensity Boss Weekend benchmark.',
-          objectives: [
-            { id: 'c1', label: 'Fitness Boss Benchmark (10km run, 100 push-ups, or PR)', placeholder: 'Log exact performance metric...' },
-            { id: 'c2', label: 'Build or finish a major output under a strict deadline', placeholder: 'Describe what you shipped...' }
-          ]
-        },
-        B: {
-          title: 'B → A Rank Promotion Gate',
-          durationHours: 168,
-          subtitle: 'Mastery Check. Demonstrate sustained excellence across mind and body.',
-          objectives: [
-            { id: 'b1', label: 'Hit a major physique, strength, or endurance target', placeholder: 'Record verified measurement...' },
-            { id: 'b2', label: 'Achieve a significant career, academic, or creative milestone', placeholder: 'Document outcome and proof...' }
-          ]
-        },
-        A: {
-          title: 'A → S Rank Final Ascension Gate',
-          durationHours: 168,
-          subtitle: 'The Sovereign Trial. Cement your real-life transformation.',
-          objectives: [
-            { id: 'a1', label: 'Complete your ultimate personal health/fitness standard', placeholder: 'Log final benchmark proof...' },
-            { id: 'a2', label: 'Launch a public project or hit S-tier life milestone', placeholder: 'Record proof & reflection...' }
-          ]
-        }
-      };
-
-      const ATTR_STYLE_MAP = {
-        STR: { color: 'from-rose-600 to-rose-400', text: 'text-rose-300' },
-        AGI: { color: 'from-emerald-600 to-emerald-400', text: 'text-emerald-300' },
-        INT: { color: 'from-sky-600 to-cyan-300', text: 'text-cyan-300' },
-        VIT: { color: 'from-amber-600 to-amber-300', text: 'text-amber-300' },
-        SEN: { color: 'from-purple-600 to-fuchsia-400', text: 'text-purple-300' }
+      const ATTR_COLORS = {
+        STR: 'linear-gradient(90deg, #e11d48, #fb7185)',
+        AGI: 'linear-gradient(90deg, #059669, #34d399)',
+        INT: 'linear-gradient(90deg, #0284c7, #22d3ee)',
+        VIT: 'linear-gradient(90deg, #d97706, #fbbf24)',
+        SEN: 'linear-gradient(90deg, #7e22ce, #e879f9)'
       };
 
       const DEFAULT_ATTRIBUTES = [
@@ -649,36 +967,105 @@
         { id: 'AGI', code: 'AGI', name: 'Agility', level: 1, xp: 0 },
         { id: 'INT', code: 'INT', name: 'Intelligence', level: 1, xp: 0 },
         { id: 'VIT', code: 'VIT', name: 'Vitality', level: 1, xp: 0 },
-        { id: 'SEN', code: 'SEN', name: 'Sense / Focus', level: 1, xp: 0 }
+        { id: 'SEN', code: 'SEN', name: 'Sense', level: 1, xp: 0 }
       ];
+
+      const DEFAULT_QUESTS = [
+        { id: 'q_gym', title: 'Gym Workout', xp: 100, gold: 40, tier: 'B', stat: 'STR', statGain: 3, days: [0, 2, 3, 5], done: false },
+        { id: 'q_guitar', title: 'Guitar Practice', xp: 40, gold: 20, tier: 'C', stat: 'SEN', statGain: 2, days: [0, 1, 2, 3, 5, 6], done: false },
+        { id: 'q_lesson', title: 'Guitar Lesson', xp: 60, gold: 25, tier: 'C', stat: 'SEN', statGain: 3, days: [4], done: false },
+        { id: 'q_leetcode', title: 'Python LeetCode', xp: 50, gold: 25, tier: 'C', stat: 'INT', statGain: 2, days: [0, 1, 2, 3, 4, 5, 6], done: false },
+        { id: 'q_uni', title: 'Uni Unit Study', xp: 45, gold: 20, tier: 'D', stat: 'INT', statGain: 2, days: [3, 6], done: false },
+        { id: 'q_discord', title: 'Discord Bot Dev', xp: 45, gold: 20, tier: 'C', stat: 'INT', statGain: 2, days: [1, 5], done: false },
+        { id: 'q_water', title: 'Hydration (2L Water)', xp: 20, gold: 10, tier: 'E', stat: 'VIT', statGain: 1, days: [0, 1, 2, 3, 4, 5, 6], done: false }
+      ];
+
+      const DEFAULT_SHOP_ITEMS = [
+        { id: 's1', name: '1 Hour Guilt-Free Gaming', cost: 80, category: 'Leisure', desc: 'Unscheduled extra gaming session.' },
+        { id: 's2', name: 'Rest Day Token', cost: 150, category: 'Recovery', desc: 'Skip 1 non-gym daily quest without losing your streak.' },
+        { id: 's3', name: 'Favorite Drink / Snack', cost: 100, category: 'Treat', desc: 'Grab a milk tea, coffee, or snack.' },
+        { id: 's4', name: 'New Gear / Hobby Fund (+RM10)', cost: 250, category: 'Upgrade', desc: 'Set aside RM10 toward guitar or desk gear.' },
+        { id: 's5', name: 'Extra 24h Exam Time', cost: 300, category: 'System', desc: 'Add +24 hours to an active Rank-Up Exam timer.' }
+      ];
+
+      const DEFAULT_RANK_EXAMS = {
+        D: {
+          label: 'E → D Rank',
+          timerHours: 48,
+          cooldownHours: 24,
+          rewardGold: 200,
+          tests: [
+            { id: 'gym', pillar: 'Gym', task: 'Complete 1 full workout and log target weight/rep sets.' },
+            { id: 'coding', pillar: 'Coding', task: 'Solve 2 LeetCode Easy problems in Python without hints.' },
+            { id: 'guitar', pillar: 'Guitar', task: 'Record 1 riff or chord progression cleanly at target BPM.' },
+            { id: 'consistency', pillar: 'Consistency', task: 'Clear 100% of daily quests on the day you enter the gate.' }
+          ]
+        },
+        C: {
+          label: 'D → C Rank',
+          timerHours: 72,
+          cooldownHours: 48,
+          rewardGold: 350,
+          tests: [
+            { id: 'gym', pillar: 'Gym', task: 'Progressive overload on 1 compound lift and log working sets.' },
+            { id: 'coding', pillar: 'Coding', task: 'Ship 1 feature or refactor on your Discord bot and commit to Git.' },
+            { id: 'guitar', pillar: 'Guitar', task: 'Play 1 section of a song cleanly from memory.' },
+            { id: 'consistency', pillar: 'Consistency', task: 'Hit a 3-day All-Clear streak during the gate window.' }
+          ]
+        },
+        B: {
+          label: 'C → B Rank',
+          timerHours: 120,
+          cooldownHours: 72,
+          rewardGold: 550,
+          tests: [
+            { id: 'gym', pillar: 'Gym', task: 'Log 3 solid gym sessions with progressive overload on 2+ lifts.' },
+            { id: 'coding', pillar: 'Coding', task: 'Solve 5 LeetCode problems across different patterns in Python.' },
+            { id: 'guitar', pillar: 'Guitar', task: 'Play through 1 full song from start to finish without stopping.' },
+            { id: 'consistency', pillar: 'Consistency', task: 'Clear 100% of scheduled daily quests for 5 consecutive days.' }
+          ]
+        },
+        A: {
+          label: 'B → A Rank',
+          timerHours: 168,
+          cooldownHours: 120,
+          rewardGold: 850,
+          tests: [
+            { id: 'gym', pillar: 'Gym', task: 'Hit a new measurable strength or endurance personal record.' },
+            { id: 'coding', pillar: 'Coding', task: 'Complete a timed 3-problem mock session (60–90 mins, no hints).' },
+            { id: 'guitar', pillar: 'Guitar', task: 'Record a clean playthrough of an intermediate/difficult piece.' },
+            { id: 'consistency', pillar: 'Consistency', task: 'Maintain a 7-day All-Clear streak with zero missed quests.' }
+          ]
+        },
+        S: {
+          label: 'A → S Rank',
+          timerHours: 336,
+          cooldownHours: 168,
+          rewardGold: 1500,
+          tests: [
+            { id: 'gym', pillar: 'Gym', task: 'Hit a major annual strength or physique benchmark.' },
+            { id: 'coding', pillar: 'Coding', task: 'Publish 1 polished portfolio project (live link + README + GitHub).' },
+            { id: 'guitar', pillar: 'Guitar', task: 'Perform/record 1 full piece cleanly on video from memory.' },
+            { id: 'consistency', pillar: 'Consistency', task: 'Maintain 14 days of disciplined execution (90%+ completion).' }
+          ]
+        }
+      };
 
       const DEFAULT_SETTINGS = {
         baseXp: 100,
         xpExponent: 1.3,
-        allClearBonus: 50
+        allClearBonus: 50,
+        streakTier1: 7,
+        streakTier2: 30
       };
 
-      // Pre-loaded starter routine (0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat)
-      const DEFAULT_QUESTS = [
-        { id: 'q_gym', title: 'Gym Workout', xp: 100, tier: 'Boss', stat: 'STR', statGain: 3, days: [0, 2, 3, 5], done: false },
-        { id: 'q_guitar', title: 'Guitar Practice', xp: 40, tier: 'Medium', stat: 'SEN', statGain: 2, days: [0, 1, 2, 3, 5, 6], done: false },
-        { id: 'q_lesson', title: 'Guitar Lesson', xp: 60, tier: 'Medium', stat: 'SEN', statGain: 3, days: [4], done: false },
-        { id: 'q_leetcode', title: 'Python LeetCode', xp: 50, tier: 'Medium', stat: 'INT', statGain: 2, days: [0, 1, 2, 3, 4, 5, 6], done: false },
-        { id: 'q_uni', title: 'Uni Unit Study', xp: 45, tier: 'Medium', stat: 'INT', statGain: 2, days: [1, 4], done: false },
-        { id: 'q_discord', title: 'Discord Bot Dev', xp: 45, tier: 'Medium', stat: 'INT', statGain: 2, days: [0, 1, 2, 3, 4, 5, 6], done: false },
-        { id: 'q_water', title: 'Hydration 2L', xp: 20, tier: 'Small', stat: 'VIT', statGain: 1, days: [0, 1, 2, 3, 4, 5, 6], done: false }
-      ];
-
       // =========================================================================
-      // HELPERS
+      // HELPERS & STATE MIGRATION
       // =========================================================================
       function escapeHtml(str) {
         return String(str === null || str === undefined ? '' : str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
 
       function getTodayString() {
@@ -687,16 +1074,19 @@
       }
 
       function formatDuration(ms) {
-        const totalSec = Math.max(0, Math.floor(ms / 1000));
-        const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
-        const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
-        const s = String(totalSec % 60).padStart(2, '0');
+        const sec = Math.max(0, Math.floor(ms / 1000));
+        const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+        const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
         return `${h}:${m}:${s}`;
       }
+
+      function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
       function getDefaultTodayLedger() {
         return {
           xpEarned: 0,
+          todayGold: 0,
           statXpEarned: { STR: 0, AGI: 0, INT: 0, VIT: 0, SEN: 0 },
           allClearClaimed: false,
           questsDoneCount: 0
@@ -713,16 +1103,22 @@
           rankIndex: 0,
           streak: 0,
           bestStreak: 0,
+          gold: 0,
+          todayGold: 0,
           lastActiveDate: getTodayString(),
           todayLedger: getDefaultTodayLedger(),
-          attributes: JSON.parse(JSON.stringify(DEFAULT_ATTRIBUTES)),
-          quests: JSON.parse(JSON.stringify(DEFAULT_QUESTS)),
+          attributes: clone(DEFAULT_ATTRIBUTES),
+          quests: clone(DEFAULT_QUESTS),
+          shopItems: clone(DEFAULT_SHOP_ITEMS),
+          inventory: [],
+          rankExams: clone(DEFAULT_RANK_EXAMS),
           exam: {
             active: false,
             startedAt: null,
             endsAt: null,
             cooldownUntil: null,
             proofs: {},
+            checks: {},
             forceUnlock: false
           },
           settings: { ...DEFAULT_SETTINGS },
@@ -733,92 +1129,117 @@
       function normalizeState(raw) {
         const base = getDefaultState();
         if (!raw || typeof raw !== 'object') return base;
+        const m = { ...base, ...raw };
+        if ('photos' in m) delete m.photos;
 
-        const merged = { ...base, ...raw };
-        // Explicitly strip legacy photos property
-        if ('photos' in merged) delete merged.photos;
+        m.hunterName = (typeof raw.hunterName === 'string' && raw.hunterName.trim()) ? raw.hunterName.trim().slice(0, 24) : 'Player';
+        m.level = Math.max(1, Number(raw.level) || 1);
+        m.xp = Math.max(0, Number(raw.xp) || 0);
+        m.totalXp = Math.max(0, Number(raw.totalXp) || 0);
+        m.totalQuestsDone = Math.max(0, Number(raw.totalQuestsDone) || 0);
+        m.rankIndex = Math.max(0, Math.min(RANK_CONFIG.length - 1, Number(raw.rankIndex) || 0));
+        m.streak = Math.max(0, Number(raw.streak) || 0);
+        m.bestStreak = Math.max(0, Number(raw.bestStreak) || 0);
+        m.gold = Math.max(0, Math.round(Number(raw.gold) || 0));
+        m.todayGold = Math.max(0, Math.round(Number(raw.todayGold) || 0));
+        m.lastActiveDate = (typeof raw.lastActiveDate === 'string' && raw.lastActiveDate.length === 10) ? raw.lastActiveDate : getTodayString();
 
-        merged.hunterName = (typeof raw.hunterName === 'string' && raw.hunterName.trim()) ? raw.hunterName.trim().slice(0, 24) : 'Player';
-        merged.level = Math.max(1, Number(raw.level) || 1);
-        merged.xp = Math.max(0, Number(raw.xp) || 0);
-        merged.totalXp = Math.max(0, Number(raw.totalXp) || 0);
-        merged.totalQuestsDone = Math.max(0, Number(raw.totalQuestsDone) || 0);
-        merged.rankIndex = Math.max(0, Math.min(RANK_CONFIG.length - 1, Number(raw.rankIndex) || 0));
-        merged.streak = Math.max(0, Number(raw.streak) || 0);
-        merged.bestStreak = Math.max(0, Number(raw.bestStreak) || 0);
-        merged.lastActiveDate = (typeof raw.lastActiveDate === 'string' && raw.lastActiveDate.length === 10) ? raw.lastActiveDate : getTodayString();
+        m.settings = { ...DEFAULT_SETTINGS, ...(raw.settings && typeof raw.settings === 'object' ? raw.settings : {}) };
 
-        merged.settings = {
-          baseXp: Math.max(20, Number(raw.settings?.baseXp) || DEFAULT_SETTINGS.baseXp),
-          xpExponent: Math.max(1.0, Number(raw.settings?.xpExponent) || DEFAULT_SETTINGS.xpExponent),
-          allClearBonus: Math.max(0, Number(raw.settings?.allClearBonus ?? DEFAULT_SETTINGS.allClearBonus))
-        };
+        // Attributes
+        m.attributes = DEFAULT_ATTRIBUTES.map((def, idx) => {
+          const inc = Array.isArray(raw.attributes)
+            ? (raw.attributes.find(a => a && a.id === def.id) || raw.attributes[idx] || {})
+            : {};
+          return {
+            id: def.id,
+            code: (typeof inc.code === 'string' && inc.code.trim()) ? inc.code.trim().toUpperCase().slice(0, 6) : def.code,
+            name: (typeof inc.name === 'string' && inc.name.trim()) ? inc.name.trim().slice(0, 24) : def.name,
+            level: Math.max(1, Number(inc.level) || 1),
+            xp: Math.max(0, Number(inc.xp) || 0)
+          };
+        });
 
-        merged.exam = { ...base.exam, ...(raw.exam && typeof raw.exam === 'object' ? raw.exam : {}) };
-        if (!merged.exam.proofs || typeof merged.exam.proofs !== 'object') merged.exam.proofs = {};
-
-        // Migrate attributes array defensively (supports old object-keyed state.stats)
-        if (Array.isArray(raw.attributes) && raw.attributes.length === 5) {
-          merged.attributes = DEFAULT_ATTRIBUTES.map((def, idx) => {
-            const incoming = raw.attributes.find(a => a && a.id === def.id) || raw.attributes[idx] || {};
-            return {
-              id: def.id,
-              code: (typeof incoming.code === 'string' && incoming.code.trim()) ? incoming.code.trim().toUpperCase().slice(0, 6) : def.code,
-              name: (typeof incoming.name === 'string' && incoming.name.trim()) ? incoming.name.trim().slice(0, 24) : def.name,
-              level: Math.max(1, Number(incoming.level) || 1),
-              xp: Math.max(0, Number(incoming.xp) || 0)
-            };
-          });
-        } else if (raw.stats && typeof raw.stats === 'object') {
-          merged.attributes = DEFAULT_ATTRIBUTES.map(def => {
-            const st = raw.stats[def.id] || {};
-            return {
-              id: def.id,
-              code: (typeof st.code === 'string' && st.code.trim()) ? st.code.trim().toUpperCase().slice(0, 6) : def.code,
-              name: (typeof st.name === 'string' && st.name.trim()) ? st.name.trim().slice(0, 24) : def.name,
-              level: Math.max(1, Number(st.level) || 1),
-              xp: Math.max(0, Number(st.xp) || 0)
-            };
-          });
-        } else {
-          merged.attributes = JSON.parse(JSON.stringify(DEFAULT_ATTRIBUTES));
-        }
-
-        // Normalize todayLedger
+        // Today Ledger
         const tl = raw.todayLedger && typeof raw.todayLedger === 'object' ? raw.todayLedger : {};
-        merged.todayLedger = {
-          xpEarned: Math.max(0, Number(tl.xpEarned) || 0),
-          allClearClaimed: Boolean(tl.allClearClaimed ?? raw.allClearClaimedToday),
-          questsDoneCount: Math.max(0, Number(tl.questsDoneCount) || 0),
-          statXpEarned: { STR: 0, AGI: 0, INT: 0, VIT: 0, SEN: 0 }
-        };
+        m.todayLedger = getDefaultTodayLedger();
+        m.todayLedger.xpEarned = Math.max(0, Number(tl.xpEarned) || 0);
+        m.todayLedger.todayGold = Math.max(0, Math.round(Number(tl.todayGold ?? raw.todayGold) || 0));
+        m.todayLedger.allClearClaimed = Boolean(tl.allClearClaimed);
+        m.todayLedger.questsDoneCount = Math.max(0, Number(tl.questsDoneCount) || 0);
         if (tl.statXpEarned && typeof tl.statXpEarned === 'object') {
           DEFAULT_ATTRIBUTES.forEach(def => {
-            merged.todayLedger.statXpEarned[def.id] = Math.max(0, Number(tl.statXpEarned[def.id]) || 0);
+            m.todayLedger.statXpEarned[def.id] = Math.max(0, Number(tl.statXpEarned[def.id]) || 0);
+          });
+        }
+        m.todayGold = m.todayLedger.todayGold;
+
+        // Quests
+        const validIds = m.attributes.map(a => a.id);
+        const tierGoldDefault = { E: 10, D: 15, C: 25, B: 40, A: 60, S: 100 };
+        if (Array.isArray(raw.quests)) {
+          m.quests = raw.quests.map((q, i) => {
+            const tier = ['E', 'D', 'C', 'B', 'A', 'S'].includes(q?.tier) ? q.tier : 'C';
+            return {
+              id: String(q?.id || `q_${Date.now()}_${i}`),
+              title: String(q?.title || 'Untitled Quest'),
+              xp: Math.max(1, Number(q?.xp) || 25),
+              gold: Math.max(0, Math.round(Number(q?.gold ?? tierGoldDefault[tier]) || 0)),
+              tier,
+              stat: validIds.includes(q?.stat) ? q.stat : 'STR',
+              statGain: Math.max(1, Number(q?.statGain) || 1),
+              days: (Array.isArray(q?.days) && q.days.length > 0)
+                ? q.days.map(Number).filter(n => Number.isInteger(n) && n >= 0 && n <= 6)
+                : [0, 1, 2, 3, 4, 5, 6],
+              done: Boolean(q?.done)
+            };
           });
         }
 
-        // Normalize quests array
-        const validAttrIds = merged.attributes.map(a => a.id);
-        if (Array.isArray(raw.quests)) {
-          merged.quests = raw.quests.map((q, idx) => ({
-            id: String(q?.id || `q_${Date.now()}_${idx}`),
-            title: String(q?.title || 'Untitled Quest'),
-            xp: Math.max(1, Number(q?.xp) || 25),
-            tier: ['Small', 'Medium', 'Boss'].includes(q?.tier) ? q.tier : 'Medium',
-            stat: validAttrIds.includes(q?.stat) ? q.stat : 'STR',
-            statGain: Math.max(1, Number(q?.statGain ?? q?.statXp) || 1),
-            days: (Array.isArray(q?.days) && q.days.length > 0)
-              ? q.days.map(Number).filter(n => Number.isInteger(n) && n >= 0 && n <= 6)
-              : [0, 1, 2, 3, 4, 5, 6],
-            done: Boolean(q?.done)
-          }));
-        } else {
-          merged.quests = JSON.parse(JSON.stringify(DEFAULT_QUESTS));
+        // Shop & Inventory
+        m.shopItems = (Array.isArray(raw.shopItems) && raw.shopItems.length > 0)
+          ? raw.shopItems.map((it, i) => ({
+              id: String(it?.id || `s_${Date.now()}_${i}`),
+              name: String(it?.name || 'Reward'),
+              cost: Math.max(1, Math.round(Number(it?.cost) || 50)),
+              category: String(it?.category || 'General'),
+              desc: String(it?.desc || '')
+            }))
+          : clone(DEFAULT_SHOP_ITEMS);
+
+        m.inventory = Array.isArray(raw.inventory) ? raw.inventory.map((inv, i) => ({
+          id: String(inv?.id || `inv_${Date.now()}_${i}`),
+          name: String(inv?.name || 'Reward'),
+          cost: Math.max(0, Number(inv?.cost) || 0),
+          category: String(inv?.category || 'General'),
+          boughtAt: String(inv?.boughtAt || getTodayString()),
+          status: inv?.status === 'Used' ? 'Used' : 'Available'
+        })) : [];
+
+        // Rank Exams (4 pillars: gym, coding, guitar, consistency)
+        m.rankExams = clone(DEFAULT_RANK_EXAMS);
+        if (raw.rankExams && typeof raw.rankExams === 'object') {
+          Object.keys(DEFAULT_RANK_EXAMS).forEach(rk => {
+            const inc = raw.rankExams[rk];
+            if (!inc || typeof inc !== 'object') return;
+            m.rankExams[rk].timerHours = Math.max(1, Number(inc.timerHours) || m.rankExams[rk].timerHours);
+            m.rankExams[rk].cooldownHours = Math.max(1, Number(inc.cooldownHours) || m.rankExams[rk].cooldownHours);
+            m.rankExams[rk].rewardGold = Math.max(0, Math.round(Number(inc.rewardGold ?? m.rankExams[rk].rewardGold) || 0));
+            if (Array.isArray(inc.tests) && inc.tests.length === 4) {
+              m.rankExams[rk].tests = DEFAULT_RANK_EXAMS[rk].tests.map((defT, idx) => {
+                const t = inc.tests.find(x => x && x.id === defT.id) || inc.tests[idx] || {};
+                return { id: defT.id, pillar: defT.pillar, task: String(t.task || defT.task) };
+              });
+            }
+          });
         }
 
-        merged.history = (raw.history && typeof raw.history === 'object') ? raw.history : {};
-        return merged;
+        // Exam progress
+        m.exam = { ...base.exam, ...(raw.exam && typeof raw.exam === 'object' ? raw.exam : {}) };
+        if (!m.exam.proofs || typeof m.exam.proofs !== 'object') m.exam.proofs = {};
+        if (!m.exam.checks || typeof m.exam.checks !== 'object') m.exam.checks = {};
+        m.history = (raw.history && typeof raw.history === 'object') ? raw.history : {};
+        return m;
       }
 
       // =========================================================================
@@ -827,10 +1248,7 @@
       let state = getDefaultState();
       try {
         const rawStr = safeGetItem(STORAGE_KEY);
-        if (rawStr) {
-          const parsed = JSON.parse(rawStr);
-          state = normalizeState(parsed);
-        }
+        if (rawStr) state = normalizeState(JSON.parse(rawStr));
       } catch (err) {
         state = getDefaultState();
       }
@@ -841,66 +1259,42 @@
       let selectedCalDate = getTodayString();
 
       function saveState() {
-        try {
-          safeSetItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {
-          // Swallow safely; memory fallback handles preview sandboxes
-        }
-        const statusEl = document.getElementById('storage-status-text');
-        if (statusEl) {
-          statusEl.textContent = usingMemoryFallback ? 'Session memory mode (sandbox)' : 'Auto-saved locally';
-        }
+        state.todayGold = state.todayLedger.todayGold;
+        safeSetItem(STORAGE_KEY, JSON.stringify(state));
+        const el = document.getElementById('storage-status-text');
+        if (el) el.textContent = usingMemoryFallback ? '● Session memory mode (sandbox)' : '● Auto-saved locally';
       }
 
       // =========================================================================
-      // PROGRESSION & ATTRIBUTE HELPERS
+      // PROGRESSION HELPERS
       // =========================================================================
-      function getAttr(attrId) {
-        return state.attributes.find(a => a.id === attrId) || state.attributes[0];
-      }
-
-      function xpNeededForLevel(level) {
-        const base = Number(state.settings.baseXp) || 100;
-        const exp = Number(state.settings.xpExponent) || 1.3;
-        return Math.round(base * Math.pow(Math.max(1, level), exp));
-      }
-
-      function statXpNeeded(level) {
-        return 10 + (Math.max(1, level) - 1) * 4;
-      }
-
+      function getAttr(id) { return state.attributes.find(a => a.id === id) || state.attributes[0]; }
+      function xpNeededForLevel(lvl) { return Math.round((Number(state.settings.baseXp) || 100) * Math.pow(Math.max(1, lvl), Number(state.settings.xpExponent) || 1.3)); }
+      function statXpNeeded(lvl) { return 10 + (Math.max(1, lvl) - 1) * 4; }
+      function getCurrentRankInfo() { return RANK_CONFIG[state.rankIndex] || RANK_CONFIG[0]; }
+      function getCurrentExamKey() { return getCurrentRankInfo().next; }
+      function getCurrentExam() { const k = getCurrentExamKey(); return k ? state.rankExams[k] : null; }
       function getStreakMultiplier() {
-        if (state.streak >= 30) return 1.5;
-        if (state.streak >= 7) return 1.2;
-        return 1.0;
+        const t1 = Number(state.settings.streakTier1) || 7;
+        const t2 = Math.max(t1 + 1, Number(state.settings.streakTier2) || 30);
+        return state.streak >= t2 ? 1.5 : (state.streak >= t1 ? 1.2 : 1.0);
       }
-
-      function getCurrentRankInfo() {
-        return RANK_CONFIG[state.rankIndex] || RANK_CONFIG[0];
-      }
-
       function isXpLocked() {
-        const rankInfo = getCurrentRankInfo();
-        if (rankInfo.rank === 'S') return false;
-        return state.level >= rankInfo.maxLvl && state.xp >= xpNeededForLevel(state.level);
+        const r = getCurrentRankInfo();
+        return r.rank !== 'S' && state.level >= r.maxLvl && state.xp >= xpNeededForLevel(state.level);
       }
-
-      function isQuestScheduledForDay(quest, dayIdx) {
-        if (!Array.isArray(quest.days) || quest.days.length === 0) return true;
-        return quest.days.includes(dayIdx);
-      }
-
+      function isExamOnCooldown() { return Boolean(state.exam.cooldownUntil && Date.now() < state.exam.cooldownUntil); }
       function getTodaysScheduledQuests() {
-        const todayIdx = new Date().getDay();
-        return state.quests.filter(q => isQuestScheduledForDay(q, todayIdx));
+        const d = new Date().getDay();
+        return state.quests.filter(q => !Array.isArray(q.days) || q.days.length === 0 || q.days.includes(d));
       }
 
       function recordTodaySnapshot() {
-        const todayStr = getTodayString();
         const scheduled = getTodaysScheduledQuests();
         const completed = scheduled.filter(q => q.done);
-        state.history[todayStr] = {
+        state.history[getTodayString()] = {
           xpEarned: Math.max(0, Math.round(state.todayLedger.xpEarned || 0)),
+          goldEarned: Math.max(0, Math.round(state.todayLedger.todayGold || 0)),
           completedIds: completed.map(q => q.id),
           completedTitles: completed.map(q => q.title),
           totalScheduled: scheduled.length,
@@ -911,25 +1305,14 @@
       // =========================================================================
       // TOAST & MODALS
       // =========================================================================
-      function showToast(message, tone = 'cyan') {
-        const container = document.getElementById('toast-container');
-        if (!container) return;
-        const colors = {
-          cyan: 'border-cyan-400/60 bg-slate-950/95 text-cyan-200',
-          emerald: 'border-emerald-400/60 bg-slate-950/95 text-emerald-200',
-          purple: 'border-purple-400/60 bg-slate-950/95 text-purple-200',
-          gold: 'border-amber-400/60 bg-slate-950/95 text-amber-200',
-          red: 'border-red-400/60 bg-slate-950/95 text-red-200'
-        };
+      function showToast(msg, tone = 'cyan') {
+        const wrap = document.getElementById('toast-container');
+        if (!wrap) return;
         const el = document.createElement('div');
-        el.className = `pointer-events-auto font-mono text-xs px-3.5 py-2.5 rounded-xl border shadow-lg animate-modal-pop ${colors[tone] || colors.cyan}`;
-        el.textContent = message;
-        container.appendChild(el);
-        setTimeout(() => {
-          el.style.opacity = '0';
-          el.style.transition = 'opacity 0.25s ease';
-          setTimeout(() => el.remove(), 260);
-        }, 2800);
+        el.className = `toast ${tone}`;
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => { el.remove(); }, 2800);
       }
 
       function openCelebrationModal(title, message, eyebrow = 'System Notification', badgeHtml = '') {
@@ -948,451 +1331,349 @@
       }
 
       // =========================================================================
-      // CORE ACTIONS: ROLLOVER, XP, STATS, RESET DAY
+      // ROLLOVER, XP, GOLD, STATS, RESET DAY
       // =========================================================================
       function checkDayRollover() {
         const today = getTodayString();
         if (state.lastActiveDate !== today) {
-          const yesterday = new Date();
-          yesterday.setDate(yesterday.getDate() - 1);
-          const yStr = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`;
-          const didWorkYesterday = state.todayLedger.allClearClaimed || state.quests.some(q => q.done);
-
-          if (state.lastActiveDate === yStr && didWorkYesterday) {
+          const prevDate = state.lastActiveDate;
+          const prevDone = state.quests.filter(q => q.done);
+          if (prevDate && prevDate.length === 10) {
+            state.history[prevDate] = {
+              xpEarned: Math.max(0, Math.round(state.todayLedger.xpEarned || 0)),
+              goldEarned: Math.max(0, Math.round(state.todayLedger.todayGold || 0)),
+              completedIds: prevDone.map(q => q.id),
+              completedTitles: prevDone.map(q => q.title),
+              totalScheduled: state.history[prevDate]?.totalScheduled ?? prevDone.length,
+              allClear: Boolean(state.todayLedger.allClearClaimed)
+            };
+          }
+          const y = new Date(); y.setDate(y.getDate() - 1);
+          const yStr = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`;
+          if (prevDate === yStr && (state.todayLedger.allClearClaimed || prevDone.length > 0)) {
             state.streak += 1;
             if (state.streak > state.bestStreak) state.bestStreak = state.streak;
-          } else if (state.lastActiveDate !== yStr) {
+          } else if (prevDate !== yStr) {
             state.streak = 0;
           }
-
-          // Hands-free rollover keeps ALL earned XP and stats; only clears checkboxes & today's ledger
           state.quests.forEach(q => { q.done = false; });
           state.todayLedger = getDefaultTodayLedger();
           state.lastActiveDate = today;
           recordTodaySnapshot();
           saveState();
-          showToast('New day started! Daily quests refreshed.', 'cyan');
+          showToast('New day started! Quests refreshed.', 'cyan');
           renderAll();
         }
+      }
+
+      function awardGold(amount, trackToday = true) {
+        const g = Math.max(0, Math.round(Number(amount) || 0));
+        state.gold += g;
+        if (trackToday) state.todayLedger.todayGold += g;
+        return g;
       }
 
       function awardXp(baseAmount) {
         const gained = Math.round(baseAmount * getStreakMultiplier());
         state.totalXp += gained;
         state.todayLedger.xpEarned += gained;
-
-        const rankInfo = getCurrentRankInfo();
         state.xp += gained;
-
-        if (rankInfo.rank === 'S') {
-          let needed = xpNeededForLevel(state.level);
-          while (state.xp >= needed) {
-            state.xp -= needed;
-            state.level += 1;
-            needed = xpNeededForLevel(state.level);
-            openCelebrationModal('LEVEL UP!', `You reached Level ${state.level}!`, 'Monarch Ascension');
-          }
-          return gained;
-        }
-
-        let needed = xpNeededForLevel(state.level);
-        while (state.level < rankInfo.maxLvl && state.xp >= needed) {
-          state.xp -= needed;
+        const r = getCurrentRankInfo();
+        let need = xpNeededForLevel(state.level);
+        while (state.xp >= need && (r.rank === 'S' || state.level < r.maxLvl)) {
+          state.xp -= need;
           state.level += 1;
-          needed = xpNeededForLevel(state.level);
+          need = xpNeededForLevel(state.level);
           openCelebrationModal('LEVEL UP!', `You reached Level ${state.level}!`, 'System Notification');
         }
-
-        if (state.level >= rankInfo.maxLvl && state.xp >= needed) {
-          state.xp = needed;
-          showToast(`${rankInfo.rank}-Rank cap reached! Enter the Rank-Up Exam.`, 'purple');
+        if (r.rank !== 'S' && state.level >= r.maxLvl && state.xp >= need) {
+          state.xp = need;
+          showToast(`${r.rank}-Rank cap reached! Enter the Dungeon Gate.`, 'purple');
         }
         return gained;
       }
 
       function subtractXp(amount) {
-        let remaining = Math.max(0, Math.round(Number(amount) || 0));
-        if (remaining === 0) return;
-
-        state.totalXp = Math.max(0, state.totalXp - remaining);
-        while (remaining > 0) {
-          if (state.xp >= remaining) {
-            state.xp -= remaining;
-            remaining = 0;
-          } else {
-            remaining -= state.xp;
+        let rem = Math.max(0, Math.round(Number(amount) || 0));
+        state.totalXp = Math.max(0, state.totalXp - rem);
+        while (rem > 0) {
+          if (state.xp >= rem) { state.xp -= rem; rem = 0; }
+          else {
+            rem -= state.xp;
             if (state.level > 1) {
               state.level -= 1;
-              while (state.rankIndex > 0 && state.level < RANK_CONFIG[state.rankIndex].minLvl) {
-                state.rankIndex -= 1;
-              }
+              while (state.rankIndex > 0 && state.level < RANK_CONFIG[state.rankIndex].minLvl) state.rankIndex -= 1;
               state.xp = xpNeededForLevel(state.level);
-            } else {
-              state.xp = 0;
-              remaining = 0;
-            }
+            } else { state.xp = 0; rem = 0; }
           }
         }
-        if (state.level < 1) state.level = 1;
-        if (state.xp < 0) state.xp = 0;
       }
 
-      function awardStatXp(attrId, amount) {
+      function awardStatXp(attrId, amt) {
         const attr = getAttr(attrId);
         if (!attr) return;
-        const gain = Math.max(1, Math.round(Number(amount) || 1));
-        attr.xp += gain;
-        state.todayLedger.statXpEarned[attr.id] = (state.todayLedger.statXpEarned[attr.id] || 0) + gain;
-
-        let needed = statXpNeeded(attr.level);
-        while (attr.xp >= needed) {
-          attr.xp -= needed;
+        const g = Math.max(1, Math.round(Number(amt) || 1));
+        attr.xp += g;
+        state.todayLedger.statXpEarned[attr.id] = (state.todayLedger.statXpEarned[attr.id] || 0) + g;
+        let need = statXpNeeded(attr.level);
+        while (attr.xp >= need) {
+          attr.xp -= need;
           attr.level += 1;
-          needed = statXpNeeded(attr.level);
+          need = statXpNeeded(attr.level);
           showToast(`${attr.code} leveled up to Lv. ${attr.level}!`, 'emerald');
         }
       }
 
-      function subtractStatXp(attrId, amount) {
+      function subtractStatXp(attrId, amt) {
         const attr = getAttr(attrId);
         if (!attr) return;
-        let remaining = Math.max(0, Math.round(Number(amount) || 0));
-        while (remaining > 0) {
-          if (attr.xp >= remaining) {
-            attr.xp -= remaining;
-            remaining = 0;
-          } else {
-            remaining -= attr.xp;
-            if (attr.level > 1) {
-              attr.level -= 1;
-              attr.xp = statXpNeeded(attr.level);
-            } else {
-              attr.xp = 0;
-              remaining = 0;
-            }
+        let rem = Math.max(0, Math.round(Number(amt) || 0));
+        while (rem > 0) {
+          if (attr.xp >= rem) { attr.xp -= rem; rem = 0; }
+          else {
+            rem -= attr.xp;
+            if (attr.level > 1) { attr.level -= 1; attr.xp = statXpNeeded(attr.level); }
+            else { attr.xp = 0; rem = 0; }
           }
         }
-        if (attr.level < 1) attr.level = 1;
-        if (attr.xp < 0) attr.xp = 0;
       }
 
       function resetTodayProgress() {
-        const xpToRemove = state.todayLedger.xpEarned || 0;
-        const questsToRemove = state.todayLedger.questsDoneCount || 0;
-
-        subtractXp(xpToRemove);
-        state.totalQuestsDone = Math.max(0, state.totalQuestsDone - questsToRemove);
-
-        state.attributes.forEach(attr => {
-          const stXp = state.todayLedger.statXpEarned[attr.id] || 0;
-          if (stXp > 0) subtractStatXp(attr.id, stXp);
+        const xpDrop = state.todayLedger.xpEarned || 0;
+        const goldDrop = state.todayLedger.todayGold || 0;
+        subtractXp(xpDrop);
+        state.gold = Math.max(0, state.gold - goldDrop);
+        state.totalQuestsDone = Math.max(0, state.totalQuestsDone - (state.todayLedger.questsDoneCount || 0));
+        state.attributes.forEach(a => {
+          const sx = state.todayLedger.statXpEarned[a.id] || 0;
+          if (sx > 0) subtractStatXp(a.id, sx);
         });
-
         state.quests.forEach(q => { q.done = false; });
         state.todayLedger = getDefaultTodayLedger();
         recordTodaySnapshot();
         saveState();
         renderAll();
-
-        showToast(
-          xpToRemove > 0
-            ? `Day reset. Rolled back ${xpToRemove} XP & today's stat gains.`
-            : 'Daily quests reset.',
-          'cyan'
-        );
+        showToast(`Day reset. Rolled back ${xpDrop} XP & ${goldDrop} G.`, 'cyan');
       }
 
       function toggleQuest(id) {
-        const quest = state.quests.find(q => q.id === id);
-        if (!quest) return;
-
-        if (!quest.done) {
-          quest.done = true;
+        const q = state.quests.find(x => x.id === id);
+        if (!q) return;
+        if (!q.done) {
+          q.done = true;
           state.totalQuestsDone += 1;
           state.todayLedger.questsDoneCount += 1;
-          awardXp(quest.xp);
-          awardStatXp(quest.stat, quest.statGain);
-
+          awardXp(q.xp);
+          awardGold(q.gold || 0, true);
+          awardStatXp(q.stat, q.statGain);
           const scheduled = getTodaysScheduledQuests();
-          if (!state.todayLedger.allClearClaimed && scheduled.length > 0 && scheduled.every(q => q.done)) {
+          if (!state.todayLedger.allClearClaimed && scheduled.length > 0 && scheduled.every(x => x.done)) {
             state.todayLedger.allClearClaimed = true;
-            const bonusAmt = Number(state.settings.allClearBonus ?? 50);
-            if (bonusAmt > 0) {
-              const actualBonus = awardXp(bonusAmt);
-              showToast(`Daily All-Clear Bonus Claimed! (+${actualBonus} XP)`, 'gold');
-            }
+            const bXp = awardXp(Number(state.settings.allClearBonus ?? 50));
+            const bGold = awardGold(ALL_CLEAR_GOLD, true);
+            showToast(`All-Clear Bonus! +${bXp} XP & +${bGold} G`, 'gold');
           }
         } else {
-          // Simple uncheck toggles the box; full XP rollback is handled by Reset Day
-          quest.done = false;
+          q.done = false;
         }
-
         recordTodaySnapshot();
         saveState();
         renderAll();
       }
 
-      function deleteQuest(id) {
-        state.quests = state.quests.filter(q => q.id !== id);
-        recordTodaySnapshot();
+      // =========================================================================
+      // SHOP
+      // =========================================================================
+      function buyShopItem(id) {
+        const item = state.shopItems.find(x => x.id === id);
+        if (!item) return;
+        if (state.gold < item.cost) {
+          showToast('Not enough Gold!', 'red');
+          return;
+        }
+        state.gold -= item.cost;
+        state.inventory.unshift({
+          id: `inv_${Date.now()}`,
+          name: item.name,
+          cost: item.cost,
+          category: item.category,
+          boughtAt: getTodayString(),
+          status: 'Available'
+        });
         saveState();
         renderAll();
-        showToast('Quest deleted.', 'cyan');
+        showToast(`Purchased "${item.name}" (-${item.cost} G)!`, 'gold');
       }
 
       // =========================================================================
       // EXAM / DUNGEON GATE
       // =========================================================================
-      function getCurrentExam() {
-        return EXAM_CONFIG[getCurrentRankInfo().rank] || null;
-      }
-
-      function isExamOnCooldown() {
-        return Boolean(state.exam.cooldownUntil && Date.now() < state.exam.cooldownUntil);
-      }
-
-      function canEnterExam() {
-        if (!getCurrentExam() || state.exam.active || isExamOnCooldown()) return false;
-        return isXpLocked() || Boolean(state.exam.forceUnlock);
-      }
-
       function enterExam() {
         const exam = getCurrentExam();
-        if (!exam || !canEnterExam()) return;
+        if (!exam || state.exam.active || isExamOnCooldown()) return;
+        if (!isXpLocked() && !state.exam.forceUnlock) return;
         const now = Date.now();
         state.exam.active = true;
         state.exam.startedAt = now;
-        state.exam.endsAt = now + exam.durationHours * 60 * 60 * 1000;
+        state.exam.endsAt = now + exam.timerHours * 3600000;
         state.exam.proofs = {};
+        state.exam.checks = {};
         saveState();
-        showToast('Dungeon Gate entered! Log proof before time runs out.', 'purple');
+        showToast('Dungeon Gate entered! Complete all 4 pillar tests.', 'purple');
         renderGate();
       }
 
       function abandonExam(expired = false) {
+        const exam = getCurrentExam();
+        const cdHours = exam ? exam.cooldownHours : 24;
         state.exam.active = false;
         state.exam.startedAt = null;
         state.exam.endsAt = null;
         state.exam.proofs = {};
-        state.exam.cooldownUntil = Date.now() + 24 * 60 * 60 * 1000;
+        state.exam.checks = {};
+        state.exam.cooldownUntil = Date.now() + cdHours * 3600000;
         saveState();
-        showToast(expired ? 'Gate timer expired! 24h cooldown applied.' : 'Gate abandoned. 24h cooldown applied.', 'red');
+        showToast(expired ? `Gate expired! ${cdHours}h cooldown.` : `Gate abandoned. ${cdHours}h cooldown.`, 'red');
         renderGate();
       }
 
       function clearGate() {
         const exam = getCurrentExam();
         if (!exam || !state.exam.active) return;
-        const allFilled = exam.objectives.every(obj => (state.exam.proofs[obj.id] || '').trim().length >= 3);
-        if (!allFilled) {
-          showToast('Enter concrete proof for every objective first.', 'red');
+        const ok = exam.tests.every(t => state.exam.checks[t.id] && (state.exam.proofs[t.id] || '').trim().length >= 3);
+        if (!ok) {
+          showToast('Check every test and enter proof first.', 'red');
           return;
         }
-
-        const prevRank = getCurrentRankInfo().rank;
+        const prev = getCurrentRankInfo().rank;
+        const rewardG = exam.rewardGold || 0;
         state.rankIndex = Math.min(state.rankIndex + 1, RANK_CONFIG.length - 1);
-        const newRank = getCurrentRankInfo();
-        state.level = Math.max(state.level + 1, newRank.minLvl);
+        const nextR = getCurrentRankInfo();
+        state.level = Math.max(state.level + 1, nextR.minLvl);
         state.xp = 0;
-
+        awardGold(rewardG, false);
         state.exam.active = false;
         state.exam.startedAt = null;
         state.exam.endsAt = null;
         state.exam.cooldownUntil = null;
         state.exam.proofs = {};
+        state.exam.checks = {};
         state.exam.forceUnlock = false;
-
         saveState();
         renderAll();
-
         openCelebrationModal(
           'RANK UP CLEARED!',
-          `You passed the ${prevRank} → ${newRank.rank} Gate and earned <${newRank.title}>.`,
+          `Passed ${prev} → ${nextR.rank}! Earned <${nextR.title}> and +${rewardG} G.`,
           'Promotion Complete',
-          `<div class="px-6 py-3 rounded-xl bg-purple-500/20 border-2 border-purple-400 font-mono text-4xl font-extrabold text-purple-200 glow-purple-text">${newRank.rank}-RANK</div>`
+          `<div class="badge badge-purple" style="font-size:28px; padding:8px 20px;">${nextR.rank}-RANK</div>`
         );
       }
 
-      function tickTimers() {
-        const now = new Date();
-        const midnight = new Date(now);
-        midnight.setHours(24, 0, 0, 0);
-        const midEl = document.getElementById('midnight-timer');
-        if (midEl) midEl.textContent = formatDuration(midnight - now);
-
-        checkDayRollover();
-
-        const gateTextEl = document.getElementById('gate-timer-text');
-        if (!gateTextEl) return;
-        if (state.exam.active && state.exam.endsAt) {
-          const left = state.exam.endsAt - Date.now();
-          if (left <= 0) {
-            abandonExam(true);
-          } else {
-            gateTextEl.textContent = formatDuration(left);
-          }
-        } else if (isExamOnCooldown()) {
-          const left = state.exam.cooldownUntil - Date.now();
-          if (left <= 0) {
-            state.exam.cooldownUntil = null;
-            saveState();
-            renderGate();
-          } else {
-            gateTextEl.textContent = `CD ${formatDuration(left)}`;
-          }
-        }
+      function updateClearBtn() {
+        const exam = getCurrentExam();
+        const btn = document.getElementById('clear-gate-btn');
+        if (!exam || !btn) return;
+        btn.disabled = !exam.tests.every(t => state.exam.checks[t.id] && (state.exam.proofs[t.id] || '').trim().length >= 3);
       }
 
       // =========================================================================
-      // RENDER FUNCTIONS
+      // RENDERING
       // =========================================================================
-      function switchTab(tabName) {
+      function switchTab(name) {
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-        const target = document.getElementById(`tab-${tabName}`);
+        const target = document.getElementById(`tab-${name}`);
         if (target) target.classList.remove('hidden');
-
-        document.querySelectorAll('.sys-tab-btn').forEach(btn => {
-          const active = btn.getAttribute('data-tab') === tabName;
-          btn.className = active
-            ? 'sys-tab-btn flex-1 font-mono text-xs font-bold py-2.5 px-3 rounded-lg bg-cyan-500/20 text-cyan-200 border border-cyan-400/60 shadow-[0_0_12px_rgba(34,211,238,0.2)] transition whitespace-nowrap'
-            : 'sys-tab-btn flex-1 font-mono text-xs font-bold py-2.5 px-3 rounded-lg bg-transparent text-slate-400 border border-transparent hover:text-cyan-200 hover:bg-slate-800/60 transition whitespace-nowrap';
-        });
-      }
-
-      function syncQuestStatDropdown() {
-        const select = document.getElementById('mgr-quest-stat');
-        if (!select) return;
-        const prev = select.value;
-        select.innerHTML = state.attributes.map(a =>
-          `<option value="${escapeHtml(a.id)}">${escapeHtml(a.code)} — ${escapeHtml(a.name)}</option>`
-        ).join('');
-        if (prev && state.attributes.some(a => a.id === prev)) select.value = prev;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === name));
       }
 
       function renderAll() {
-        const rankInfo = getCurrentRankInfo();
-        const xpNeeded = xpNeededForLevel(state.level);
-        const xpPct = Math.min(100, Math.round((state.xp / xpNeeded) * 100));
+        const r = getCurrentRankInfo();
+        const need = xpNeededForLevel(state.level);
+        const pct = Math.min(100, Math.round((state.xp / need) * 100));
         const locked = isXpLocked();
 
-        document.getElementById('header-streak').textContent = state.streak;
+        document.getElementById('header-streak').textContent = `${state.streak}D`;
         document.getElementById('header-multiplier').textContent = `${getStreakMultiplier().toFixed(1)}x`;
+        document.getElementById('header-gold').textContent = `${state.gold} G`;
+        document.getElementById('shop-gold-balance').textContent = `${state.gold} G`;
 
         const nameInput = document.getElementById('hunter-name-input');
         if (document.activeElement !== nameInput) nameInput.value = state.hunterName;
-        document.getElementById('hunter-title').textContent = `<${rankInfo.title}>`;
-
-        document.getElementById('rank-badge').className = `inline-flex flex-col items-center justify-center w-16 h-16 rounded-xl border-2 bg-slate-900/60 shadow-[0_0_18px_rgba(34,211,238,0.2)] ${rankInfo.border}`;
-        const rankLetter = document.getElementById('rank-letter');
-        rankLetter.textContent = rankInfo.rank;
-        rankLetter.className = `font-mono text-3xl font-extrabold leading-none ${rankInfo.color}`;
+        document.getElementById('hunter-title').textContent = `<${r.title}>`;
+        const rb = document.getElementById('rank-badge');
+        rb.style.borderColor = r.border;
+        const rl = document.getElementById('rank-letter');
+        rl.textContent = r.rank;
+        rl.style.color = r.color;
 
         document.getElementById('hunter-level').textContent = state.level;
         document.getElementById('xp-current').textContent = state.xp;
-        document.getElementById('xp-needed').textContent = xpNeeded;
-
-        const xpBar = document.getElementById('xp-bar-fill');
-        xpBar.style.width = `${xpPct}%`;
-        xpBar.className = locked ? 'xp-fill-locked h-full rounded-full' : 'xp-fill h-full rounded-full';
+        document.getElementById('xp-needed').textContent = need;
+        const bar = document.getElementById('xp-bar-fill');
+        bar.style.width = `${pct}%`;
+        bar.className = locked ? 'bar-fill bar-fill-locked' : 'bar-fill';
         document.getElementById('xp-lock-banner').classList.toggle('hidden', !locked);
 
         document.getElementById('stat-total-xp').textContent = state.totalXp.toLocaleString();
         document.getElementById('stat-total-quests').textContent = state.totalQuestsDone;
         document.getElementById('stat-best-streak').textContent = `${state.bestStreak}D`;
 
-        document.getElementById('stats-container').innerHTML = state.attributes.map(attr => {
-          const style = ATTR_STYLE_MAP[attr.id] || ATTR_STYLE_MAP.STR;
-          const need = statXpNeeded(attr.level);
-          const pct = Math.min(100, Math.round((attr.xp / need) * 100));
+        document.getElementById('stats-container').innerHTML = state.attributes.map(a => {
+          const sNeed = statXpNeeded(a.level);
+          const sPct = Math.min(100, Math.round((a.xp / sNeed) * 100));
           return `
-            <div class="bg-slate-950/55 border border-slate-800/80 rounded-xl px-3 py-2">
-              <div class="flex items-center justify-between mb-1">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="font-mono text-xs font-extrabold ${style.text} shrink-0">${escapeHtml(attr.code)}</span>
-                  <span class="text-[11px] text-slate-400 truncate">${escapeHtml(attr.name)}</span>
-                </div>
-                <span class="font-mono text-xs font-bold text-white shrink-0">Lv. ${attr.level} <span class="text-[10px] text-slate-500">(${attr.xp}/${need})</span></span>
+            <div class="attr-card">
+              <div class="flex-between">
+                <div class="mono" style="font-size:12px;"><strong>${escapeHtml(a.code)}</strong> <span class="muted">${escapeHtml(a.name)}</span></div>
+                <div class="mono" style="font-size:12px;">Lv. ${a.level} <span class="dim">(${a.xp}/${sNeed})</span></div>
               </div>
-              <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r ${style.color} rounded-full transition-all duration-500" style="width:${pct}%"></div>
-              </div>
+              <div class="attr-bar"><div class="attr-bar-fill" style="width:${sPct}%; background:${ATTR_COLORS[a.id] || ATTR_COLORS.STR};"></div></div>
             </div>
           `;
         }).join('');
 
         renderQuests();
         renderGate();
+        renderShop();
         renderCalendar();
         renderSettings();
-        syncQuestStatDropdown();
       }
 
       function renderQuests() {
-        const list = document.getElementById('quests-list');
-        const showAll = Boolean(document.getElementById('show-all-quests-toggle').checked);
+        const showAll = document.getElementById('show-all-quests-toggle').checked;
         const todayIdx = new Date().getDay();
-        const scheduledToday = getTodaysScheduledQuests();
-        const visibleQuests = showAll ? state.quests : scheduledToday;
-
+        const scheduled = getTodaysScheduledQuests();
+        const list = showAll ? state.quests : scheduled;
         document.getElementById('today-day-label').textContent = DAY_NAMES[todayIdx];
-        document.getElementById('quest-filter-note').textContent = showAll
-          ? `Showing all ${state.quests.length} quests`
-          : `Showing ${scheduledToday.length} scheduled for ${DAY_NAMES[todayIdx]}`;
+        document.getElementById('quest-filter-note').textContent = showAll ? `All ${state.quests.length} quests` : `${scheduled.length} scheduled`;
 
-        const bonusAmt = Number(state.settings.allClearBonus ?? 50);
-        const doneCount = scheduledToday.filter(q => q.done).length;
-        document.getElementById('all-clear-progress').textContent = `${doneCount} / ${scheduledToday.length}`;
-
+        const doneCount = scheduled.filter(q => q.done).length;
+        document.getElementById('all-clear-progress').textContent = `${doneCount} / ${scheduled.length}`;
         const banner = document.getElementById('all-clear-banner');
-        if (state.todayLedger.allClearClaimed) {
-          banner.className = 'mb-4 p-3 rounded-xl border border-emerald-400/60 bg-emerald-500/10 flex flex-wrap items-center justify-between gap-2 transition-all';
-          document.getElementById('all-clear-subtext').innerHTML = `<span class="text-emerald-300 font-semibold">All-Clear Bonus Claimed (+${bonusAmt} XP)!</span> Solid discipline today.`;
-        } else {
-          banner.className = 'mb-4 p-3 rounded-xl border border-slate-700/70 bg-slate-950/60 flex flex-wrap items-center justify-between gap-2 transition-all';
-          document.getElementById('all-clear-subtext').innerHTML = `Complete all quests scheduled for today to claim <span class="font-mono text-cyan-300">+${bonusAmt} XP</span>.`;
-        }
+        banner.className = state.todayLedger.allClearClaimed ? 'all-clear-box claimed' : 'all-clear-box';
+        document.getElementById('all-clear-subtext').textContent = state.todayLedger.allClearClaimed
+          ? `Claimed! (+${state.settings.allClearBonus} XP & +${ALL_CLEAR_GOLD} G)`
+          : `Complete all quests today for +${state.settings.allClearBonus} XP & +${ALL_CLEAR_GOLD} G.`;
 
-        if (visibleQuests.length === 0) {
-          list.innerHTML = `<div class="text-center py-8 font-mono text-xs text-slate-500 border border-dashed border-slate-700 rounded-xl">No quests scheduled for ${DAY_NAMES[todayIdx]}. Toggle "Show All Quests" or edit schedules in Settings.</div>`;
-          return;
-        }
-
-        const tierStyle = {
-          Small: 'bg-slate-800 text-slate-300 border-slate-600/60',
-          Medium: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40',
-          Boss: 'bg-purple-500/20 text-purple-200 border-purple-400/50'
-        };
-
-        list.innerHTML = visibleQuests.map(q => {
+        document.getElementById('quests-list').innerHTML = list.length ? list.map(q => {
           const attr = getAttr(q.stat);
-          const style = ATTR_STYLE_MAP[attr.id] || ATTR_STYLE_MAP.STR;
-          const daysBadge = (!Array.isArray(q.days) || q.days.length === 7)
-            ? 'Every Day'
-            : q.days.map(idx => DAY_NAMES[idx]).join('/');
-          const qid = escapeHtml(q.id);
+          const days = (!Array.isArray(q.days) || q.days.length === 7) ? 'Every Day' : q.days.map(i => DAY_NAMES[i]).join('/');
           return `
-            <div class="group flex items-center gap-3 p-3 rounded-xl border transition-all ${q.done ? 'bg-emerald-950/20 border-emerald-500/35 opacity-80' : 'bg-slate-950/60 border-slate-800/90 hover:border-cyan-500/40'}">
-              <button
-                type="button"
-                data-action="toggle-quest"
-                data-id="${qid}"
-                aria-label="Toggle quest ${escapeHtml(q.title)}"
-                class="shrink-0 w-7 h-7 rounded-lg border-2 flex items-center justify-center transition-all active:scale-90 ${q.done ? 'bg-emerald-500 border-emerald-400 text-slate-950 shadow-[0_0_12px_rgba(16,185,129,0.5)]' : 'border-cyan-500/50 hover:border-cyan-300 bg-slate-900'}"
-              >
-                ${q.done ? '<svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
-              </button>
-              <div class="min-w-0 flex-1">
-                <div class="text-sm font-medium ${q.done ? 'line-through text-slate-400' : 'text-slate-100'} truncate">${escapeHtml(q.title)}</div>
-                <div class="flex flex-wrap items-center gap-1.5 mt-1">
-                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded border ${tierStyle[q.tier] || tierStyle.Small}">${escapeHtml(q.tier)}</span>
-                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 ${style.text}">${escapeHtml(attr.code)} +${q.statGain || 1}</span>
-                  <span class="font-mono text-[10px] text-cyan-300 font-semibold">+${q.xp} XP</span>
-                  <span class="font-mono text-[9px] text-slate-500 ml-1">${escapeHtml(daysBadge)}</span>
+            <div class="quest-item ${q.done ? 'done' : ''}">
+              <button type="button" class="quest-check" data-action="toggle-quest" data-id="${escapeHtml(q.id)}" aria-label="Toggle ${escapeHtml(q.title)}">${q.done ? '✓' : ''}</button>
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:14px; font-weight:600; ${q.done ? 'text-decoration:line-through; color:#94a3b8;' : ''}">${escapeHtml(q.title)}</div>
+                <div class="row" style="margin-top:4px; gap:5px;">
+                  <span class="badge">${escapeHtml(q.tier)}-Tier</span>
+                  <span class="badge">+${q.xp} XP</span>
+                  <span class="badge badge-gold">+${q.gold || 0} G</span>
+                  <span class="badge badge-emerald">${escapeHtml(attr.code)} +${q.statGain}</span>
+                  <span class="mono dim" style="font-size:10px;">${escapeHtml(days)}</span>
                 </div>
               </div>
             </div>
           `;
-        }).join('');
+        }).join('') : `<div class="sub-card mono muted" style="text-align:center;">No quests scheduled today.</div>`;
       }
 
       function renderGate() {
@@ -1400,21 +1681,21 @@
         const titleEl = document.getElementById('gate-title');
         const subEl = document.getElementById('gate-subtitle');
         const badgeEl = document.getElementById('gate-status-badge');
+        const rewEl = document.getElementById('gate-reward-badge');
         const timerBox = document.getElementById('gate-timer-box');
-        const objContainer = document.getElementById('gate-objectives-container');
+        const objBox = document.getElementById('gate-objectives-container');
         const enterBtn = document.getElementById('enter-exam-btn');
         const clearBtn = document.getElementById('clear-gate-btn');
         const abandonBtn = document.getElementById('abandon-gate-btn');
-        const forceBtn = document.getElementById('dev-force-unlock-btn');
-
-        forceBtn.textContent = state.exam.forceUnlock ? 'Disable Test Unlock' : 'Force Unlock Exam';
+        document.getElementById('dev-force-unlock-btn').textContent = state.exam.forceUnlock ? 'Disable Test Unlock' : 'Force Unlock (Test)';
 
         if (!exam) {
-          titleEl.textContent = 'S-Rank Achieved — Monarch Status';
-          subEl.textContent = 'You have conquered all Promotion Gates. Continue your Daily Quests to maintain your legacy.';
+          titleEl.textContent = 'S-Rank Achieved — Shadow Monarch';
+          subEl.textContent = 'All Rank-Up Gates cleared.';
           badgeEl.textContent = 'CLEARED';
-          badgeEl.className = 'font-mono text-xs font-bold px-3 py-1.5 rounded-lg border border-amber-400/70 bg-amber-500/15 text-amber-200 uppercase';
-          objContainer.innerHTML = '';
+          badgeEl.className = 'badge badge-gold';
+          rewEl.classList.add('hidden');
+          objBox.innerHTML = '';
           enterBtn.classList.add('hidden');
           clearBtn.classList.add('hidden');
           abandonBtn.classList.add('hidden');
@@ -1422,236 +1703,207 @@
           return;
         }
 
-        titleEl.textContent = exam.title;
-        subEl.textContent = exam.subtitle;
+        titleEl.textContent = `${exam.label} Promotion Gate`;
+        subEl.textContent = `Complete all 4 tests (Gym, Coding, Guitar, Consistency) within ${exam.timerHours}h. Fail cooldown: ${exam.cooldownHours}h.`;
+        rewEl.classList.remove('hidden');
+        rewEl.textContent = `+${exam.rewardGold} G`;
 
-        const onCooldown = isExamOnCooldown();
+        const onCd = isExamOnCooldown();
         const unlocked = isXpLocked() || Boolean(state.exam.forceUnlock);
 
         if (state.exam.active) {
-          badgeEl.textContent = 'ACTIVE TRIAL';
-          badgeEl.className = 'font-mono text-xs font-bold px-3 py-1.5 rounded-lg border border-purple-400 bg-purple-500/20 text-purple-200 uppercase animate-pulse';
+          badgeEl.textContent = 'ACTIVE TRIAL'; badgeEl.className = 'badge badge-purple';
           timerBox.classList.remove('hidden');
-          enterBtn.classList.add('hidden');
-          clearBtn.classList.remove('hidden');
-          abandonBtn.classList.remove('hidden');
-        } else if (onCooldown) {
-          badgeEl.textContent = 'COOLDOWN';
-          badgeEl.className = 'font-mono text-xs font-bold px-3 py-1.5 rounded-lg border border-red-400/60 bg-red-500/15 text-red-200 uppercase';
+          enterBtn.classList.add('hidden'); clearBtn.classList.remove('hidden'); abandonBtn.classList.remove('hidden');
+        } else if (onCd) {
+          badgeEl.textContent = 'COOLDOWN'; badgeEl.className = 'badge badge-red';
           timerBox.classList.remove('hidden');
-          enterBtn.classList.remove('hidden');
-          enterBtn.disabled = true;
-          clearBtn.classList.add('hidden');
-          abandonBtn.classList.add('hidden');
+          enterBtn.classList.remove('hidden'); enterBtn.disabled = true; clearBtn.classList.add('hidden'); abandonBtn.classList.add('hidden');
         } else if (unlocked) {
-          badgeEl.textContent = 'UNLOCKED';
-          badgeEl.className = 'font-mono text-xs font-bold px-3 py-1.5 rounded-lg border border-cyan-400 bg-cyan-500/20 text-cyan-200 uppercase';
+          badgeEl.textContent = 'UNLOCKED'; badgeEl.className = 'badge badge-emerald';
           timerBox.classList.add('hidden');
-          enterBtn.classList.remove('hidden');
-          enterBtn.disabled = false;
-          clearBtn.classList.add('hidden');
-          abandonBtn.classList.add('hidden');
+          enterBtn.classList.remove('hidden'); enterBtn.disabled = false; clearBtn.classList.add('hidden'); abandonBtn.classList.add('hidden');
         } else {
-          badgeEl.textContent = 'SEALED';
-          badgeEl.className = 'font-mono text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-600 bg-slate-900/80 text-slate-400 uppercase';
+          badgeEl.textContent = 'SEALED'; badgeEl.className = 'badge';
           timerBox.classList.add('hidden');
-          enterBtn.classList.remove('hidden');
-          enterBtn.disabled = true;
-          clearBtn.classList.add('hidden');
-          abandonBtn.classList.add('hidden');
+          enterBtn.classList.remove('hidden'); enterBtn.disabled = true; clearBtn.classList.add('hidden'); abandonBtn.classList.add('hidden');
         }
 
-        objContainer.innerHTML = exam.objectives.map((obj, idx) => `
-          <div class="p-3.5 rounded-xl bg-slate-950/65 border ${state.exam.active ? 'border-purple-400/50' : 'border-slate-800/80'}">
-            <div class="flex items-start gap-2.5">
-              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-400/40 shrink-0 mt-0.5">0${idx + 1}</span>
-              <div class="flex-1 min-w-0">
-                <div class="text-sm font-medium text-slate-100">${escapeHtml(obj.label)}</div>
-                ${state.exam.active ? `
-                  <input
-                    type="text"
-                    data-obj-id="${escapeHtml(obj.id)}"
-                    value="${escapeHtml(state.exam.proofs[obj.id] || '')}"
-                    placeholder="${escapeHtml(obj.placeholder)}"
-                    class="exam-proof-input mt-2.5 w-full px-3 py-2 rounded-lg bg-slate-900 border border-purple-500/40 focus:border-cyan-400 focus:outline-none text-xs font-mono text-white"
-                  />
-                ` : ''}
+        objBox.innerHTML = exam.tests.map(t => `
+          <div class="gate-obj ${state.exam.active ? 'active' : ''}">
+            <div class="row" style="align-items:flex-start;">
+              ${state.exam.active ? `<input type="checkbox" class="exam-check-cb" data-test-id="${escapeHtml(t.id)}" ${state.exam.checks[t.id] ? 'checked' : ''} style="margin-top:3px; width:16px; height:16px;" />` : ''}
+              <div style="flex:1; min-width:0;">
+                <span class="badge badge-purple">${escapeHtml(t.pillar)}</span>
+                <div style="font-size:13px; margin-top:4px;">${escapeHtml(t.task)}</div>
+                ${state.exam.active ? `<input type="text" class="input mono exam-proof-input" data-test-id="${escapeHtml(t.id)}" value="${escapeHtml(state.exam.proofs[t.id] || '')}" placeholder="Log proof for ${escapeHtml(t.pillar)}..." style="margin-top:8px; font-size:12px;" />` : ''}
               </div>
             </div>
           </div>
         `).join('');
-
-        updateClearGateButtonState();
+        updateClearBtn();
       }
 
-      function updateClearGateButtonState() {
-        const exam = getCurrentExam();
-        const btn = document.getElementById('clear-gate-btn');
-        if (!exam || !btn) return;
-        btn.disabled = !exam.objectives.every(obj => (state.exam.proofs[obj.id] || '').trim().length >= 3);
+      function renderShop() {
+        document.getElementById('shop-items-grid').innerHTML = state.shopItems.map(it => {
+          const canBuy = state.gold >= it.cost;
+          return `
+            <div class="shop-card">
+              <div>
+                <div class="flex-between" style="margin-bottom:6px;">
+                  <span class="badge">${escapeHtml(it.category)}</span>
+                  <span class="badge badge-gold">🪙 ${it.cost} G</span>
+                </div>
+                <div style="font-weight:700; font-size:15px;">${escapeHtml(it.name)}</div>
+                <div class="muted" style="font-size:12px; margin-top:4px;">${escapeHtml(it.desc)}</div>
+              </div>
+              <button type="button" class="btn ${canBuy ? 'btn-gold' : ''}" data-action="buy-item" data-id="${escapeHtml(it.id)}" ${canBuy ? '' : 'disabled'}>
+                ${canBuy ? `Buy (${it.cost} G)` : `Need ${it.cost - state.gold} more G`}
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('inventory-count-badge').textContent = `${state.inventory.length} items`;
+        document.getElementById('inventory-list').innerHTML = state.inventory.length
+          ? state.inventory.map(inv => `
+            <div class="sub-card flex-between" style="margin-bottom:8px;">
+              <div>
+                <div style="font-weight:600; font-size:13px;">${escapeHtml(inv.name)}</div>
+                <div class="mono dim" style="font-size:10px;">${escapeHtml(inv.category)} • ${inv.cost} G • ${escapeHtml(inv.boughtAt)}</div>
+              </div>
+              <div class="row">
+                <span class="badge ${inv.status === 'Used' ? '' : 'badge-emerald'}">${escapeHtml(inv.status)}</span>
+                <button type="button" class="btn btn-sm" data-action="toggle-inv" data-id="${escapeHtml(inv.id)}">${inv.status === 'Used' ? 'Mark Available' : 'Mark Used'}</button>
+                <button type="button" class="btn btn-danger btn-sm" data-action="del-inv" data-id="${escapeHtml(inv.id)}">Remove</button>
+              </div>
+            </div>
+          `).join('')
+          : `<div class="muted mono" style="font-size:12px;">No rewards redeemed yet.</div>`;
       }
 
       function renderCalendar() {
         document.getElementById('calendar-month-title').textContent = `${MONTH_NAMES[calViewMonth]} ${calViewYear}`;
-        const grid = document.getElementById('calendar-grid');
         const firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
         const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
-        const todayStr = getTodayString();
-
+        const today = getTodayString();
         let html = '';
-        for (let i = 0; i < firstDay; i++) {
-          html += `<div class="aspect-square rounded-lg bg-slate-950/20"></div>`;
-        }
-
+        for (let i = 0; i < firstDay; i++) html += `<div class="cal-cell empty"></div>`;
         for (let d = 1; d <= daysInMonth; d++) {
-          const dateStr = `${calViewYear}-${String(calViewMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-          const snap = state.history[dateStr];
-          const isToday = dateStr === todayStr;
-          const isSelected = dateStr === selectedCalDate;
-
-          let statusClass = 'bg-slate-900/60 border-slate-800 text-slate-400';
+          const ds = `${calViewYear}-${String(calViewMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const snap = state.history[ds];
+          let cls = '';
           if (snap) {
-            if (snap.allClear || (snap.totalScheduled > 0 && Array.isArray(snap.completedIds) && snap.completedIds.length >= snap.totalScheduled)) {
-              statusClass = 'bg-emerald-500/20 border-emerald-400/70 text-emerald-200';
-            } else if (Array.isArray(snap.completedIds) && snap.completedIds.length > 0) {
-              statusClass = 'bg-cyan-500/20 border-cyan-400/70 text-cyan-200';
-            } else if (snap.totalScheduled > 0 && dateStr < todayStr) {
-              statusClass = 'bg-red-500/15 border-red-400/50 text-red-200';
-            }
+            if (snap.allClear || (snap.totalScheduled > 0 && snap.completedIds?.length >= snap.totalScheduled)) cls = 'clear';
+            else if (snap.completedIds?.length > 0) cls = 'partial';
+            else if (snap.totalScheduled > 0 && ds < today) cls = 'missed';
           }
-
-          html += `
-            <button
-              type="button"
-              data-cal-date="${dateStr}"
-              class="aspect-square rounded-xl border flex flex-col items-center justify-center p-1 transition hover:scale-105 ${statusClass} ${isSelected ? 'ring-2 ring-purple-400' : ''} ${isToday ? 'border-2' : ''}"
-            >
-              <span class="font-mono text-xs sm:text-sm font-bold leading-none pointer-events-none">${d}</span>
-              ${snap && snap.xpEarned > 0 ? `<span class="font-mono text-[9px] mt-1 opacity-90 pointer-events-none">+${snap.xpEarned}</span>` : ''}
-            </button>
-          `;
+          html += `<button type="button" class="cal-cell ${cls} ${ds === selectedCalDate ? 'selected' : ''} ${ds === today ? 'today' : ''}" data-cal-date="${ds}"><span>${d}</span>${snap?.xpEarned ? `<span style="font-size:9px;">+${snap.xpEarned}</span>` : ''}</button>`;
         }
+        document.getElementById('calendar-grid').innerHTML = html;
 
-        grid.innerHTML = html;
-        renderCalendarDetail(selectedCalDate);
+        document.getElementById('cal-detail-date').textContent = selectedCalDate;
+        const s = state.history[selectedCalDate];
+        document.getElementById('cal-detail-content').innerHTML = s ? `
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div class="sub-card" style="text-align:center;"><div class="mono dim" style="font-size:10px;">XP EARNED</div><div class="mono text-cyan" style="font-weight:700;">+${s.xpEarned || 0}</div></div>
+            <div class="sub-card" style="text-align:center;"><div class="mono dim" style="font-size:10px;">GOLD EARNED</div><div class="mono text-gold" style="font-weight:700;">+${s.goldEarned || 0} G</div></div>
+          </div>
+          <div class="mono" style="font-size:11px; margin-bottom:6px;">Completed: ${s.completedTitles?.length || 0} / ${s.totalScheduled || 0}</div>
+          ${(s.completedTitles || []).map(t => `<div class="sub-card mono text-emerald" style="margin-bottom:5px; font-size:11px;">✓ ${escapeHtml(t)}</div>`).join('')}
+        ` : `<div class="sub-card mono muted">No data logged for this day.</div>`;
       }
 
-      function renderCalendarDetail(dateStr) {
-        document.getElementById('cal-detail-date').textContent = dateStr;
-        const contentEl = document.getElementById('cal-detail-content');
-        const snap = state.history[dateStr];
-        if (!snap) {
-          contentEl.innerHTML = `<div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 font-mono text-slate-400">No recorded progress for this date yet.</div>`;
-          return;
-        }
-        const titles = Array.isArray(snap.completedTitles) ? snap.completedTitles : [];
-        contentEl.innerHTML = `
-          <div class="grid grid-cols-2 gap-2">
-            <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800 text-center">
-              <div class="font-mono text-[10px] text-slate-400 uppercase">XP Earned</div>
-              <div class="font-mono text-base font-bold text-cyan-300 mt-0.5">+${snap.xpEarned || 0}</div>
-            </div>
-            <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800 text-center">
-              <div class="font-mono text-[10px] text-slate-400 uppercase">Completed</div>
-              <div class="font-mono text-base font-bold text-emerald-300 mt-0.5">${titles.length} / ${snap.totalScheduled || 0}</div>
-            </div>
+      function renderExamEditor() {
+        const key = document.getElementById('exam-editor-select').value;
+        const exam = state.rankExams[key];
+        if (!exam) return;
+        document.getElementById('exam-edit-timer').value = exam.timerHours;
+        document.getElementById('exam-edit-cooldown').value = exam.cooldownHours;
+        document.getElementById('exam-edit-gold').value = exam.rewardGold;
+        document.getElementById('exam-editor-tests').innerHTML = exam.tests.map(t => `
+          <div>
+            <label class="label">${escapeHtml(t.pillar)} Test</label>
+            <input type="text" class="input exam-edit-task" data-test-id="${escapeHtml(t.id)}" value="${escapeHtml(t.task)}" required />
           </div>
-          <div class="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800 font-mono text-[11px] flex items-center justify-between">
-            <span class="text-slate-400">All-Clear Bonus</span>
-            <span class="${snap.allClear ? 'text-emerald-300 font-bold' : 'text-slate-500'}">${snap.allClear ? 'CLAIMED' : 'Not Claimed'}</span>
-          </div>
-          <div class="space-y-1.5">
-            <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Quests Logged</div>
-            ${titles.length > 0
-              ? titles.map(t => `<div class="px-2.5 py-1.5 rounded-lg bg-emerald-950/25 border border-emerald-500/30 text-emerald-200 font-mono text-[11px]">✓ ${escapeHtml(t)}</div>`).join('')
-              : `<div class="text-slate-500 font-mono text-[11px]">None completed on this day.</div>`}
-          </div>
-        `;
-      }
-
-      function renderSettings() {
-        document.getElementById('setting-base-xp').value = state.settings.baseXp;
-        document.getElementById('setting-xp-exp').value = state.settings.xpExponent;
-        document.getElementById('setting-all-clear-xp').value = state.settings.allClearBonus;
-
-        // Core Attributes Manager Grid
-        const attrGrid = document.getElementById('attributes-manager-grid');
-        attrGrid.innerHTML = state.attributes.map(attr => {
-          const style = ATTR_STYLE_MAP[attr.id] || ATTR_STYLE_MAP.STR;
-          return `
-            <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/90 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-xs font-extrabold ${style.text}">${escapeHtml(attr.code)} — ${escapeHtml(attr.name)}</span>
-                <span class="font-mono text-[10px] text-slate-500">Next: ${statXpNeeded(attr.level)} XP</span>
-              </div>
-              <div class="grid grid-cols-3 gap-2">
-                <div>
-                  <label class="block font-mono text-[10px] text-slate-400 mb-1">Code</label>
-                  <input type="text" maxlength="6" data-attr-id="${escapeHtml(attr.id)}" data-field="code" value="${escapeHtml(attr.code)}" class="attr-mgr-input w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs font-mono uppercase text-white" />
-                </div>
-                <div class="col-span-2">
-                  <label class="block font-mono text-[10px] text-slate-400 mb-1">Full Name</label>
-                  <input type="text" maxlength="24" data-attr-id="${escapeHtml(attr.id)}" data-field="name" value="${escapeHtml(attr.name)}" class="attr-mgr-input w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs text-white" />
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="block font-mono text-[10px] text-slate-400 mb-1">Level</label>
-                  <input type="number" min="1" max="999" data-attr-id="${escapeHtml(attr.id)}" data-field="level" value="${attr.level}" class="attr-mgr-input w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs font-mono text-white" />
-                </div>
-                <div>
-                  <label class="block font-mono text-[10px] text-slate-400 mb-1">Current XP</label>
-                  <input type="number" min="0" max="99999" data-attr-id="${escapeHtml(attr.id)}" data-field="xp" value="${attr.xp}" class="attr-mgr-input w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-xs font-mono text-white" />
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        // Data size badge
-        const kb = Math.max(0.1, new Blob([JSON.stringify(state)]).size / 1024);
-        document.getElementById('data-size-badge').textContent = `${kb.toFixed(1)} KB stored`;
-
-        // Quest Manager list
-        document.getElementById('mgr-quests-list').innerHTML = state.quests.map(q => {
-          const dayText = (!Array.isArray(q.days) || q.days.length === 7)
-            ? 'Every Day'
-            : q.days.map(idx => DAY_NAMES[idx]).join('/');
-          const attr = getAttr(q.stat);
-          const qid = escapeHtml(q.id);
-          return `
-            <div class="p-3 rounded-xl bg-slate-950/65 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
-              <div class="min-w-0 flex-1">
-                <div class="text-sm font-medium text-white truncate">${escapeHtml(q.title)}</div>
-                <div class="flex flex-wrap items-center gap-2 mt-1 font-mono text-[10px]">
-                  <span class="text-cyan-300">+${q.xp} XP</span>
-                  <span class="text-purple-300">${escapeHtml(q.tier)}</span>
-                  <span class="text-emerald-300">${escapeHtml(attr.code)} +${q.statGain || 1}</span>
-                  <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">${escapeHtml(dayText)}</span>
-                </div>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <button type="button" data-action="edit-quest" data-id="${qid}" class="font-mono text-xs px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-400/40 transition">Edit</button>
-                <button type="button" data-action="delete-quest" data-id="${qid}" class="font-mono text-xs px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-300 border border-red-500/30 transition">Delete</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      function buildDayCheckboxes(selectedDays = [0, 1, 2, 3, 4, 5, 6]) {
-        document.getElementById('mgr-days-checkboxes').innerHTML = DAY_NAMES.map((name, idx) => `
-          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 cursor-pointer font-mono text-xs text-slate-200 select-none">
-            <input type="checkbox" class="mgr-day-cb accent-cyan-400" value="${idx}" ${selectedDays.includes(idx) ? 'checked' : ''} />
-            <span>${name}</span>
-          </label>
         `).join('');
       }
 
-      function openEditQuestForm(id = null) {
-        const form = document.getElementById('mgr-quest-form');
-        syncQuestStatDropdown();
-        form.classList.remove('hidden');
+      function renderSettings() {
+        // Attributes Manager
+        document.getElementById('attributes-manager-grid').innerHTML = state.attributes.map(a => `
+          <div class="sub-card">
+            <div class="mono" style="font-weight:700; font-size:12px; margin-bottom:8px;">${escapeHtml(a.code)} — ${escapeHtml(a.name)}</div>
+            <div class="grid-2" style="margin-bottom:6px;">
+              <div><label class="label">Code</label><input class="input mono attr-mgr-input" maxlength="6" data-attr-id="${escapeHtml(a.id)}" data-field="code" value="${escapeHtml(a.code)}" /></div>
+              <div><label class="label">Full Name</label><input class="input attr-mgr-input" maxlength="24" data-attr-id="${escapeHtml(a.id)}" data-field="name" value="${escapeHtml(a.name)}" /></div>
+            </div>
+            <div class="grid-2">
+              <div><label class="label">Level</label><input type="number" min="1" class="input mono attr-mgr-input" data-attr-id="${escapeHtml(a.id)}" data-field="level" value="${a.level}" /></div>
+              <div><label class="label">XP</label><input type="number" min="0" class="input mono attr-mgr-input" data-attr-id="${escapeHtml(a.id)}" data-field="xp" value="${a.xp}" /></div>
+            </div>
+          </div>
+        `).join('');
+
+        // Exam Editor
+        renderExamEditor();
+
+        // Shop Manager List
+        document.getElementById('shop-mgr-list').innerHTML = state.shopItems.map(it => `
+          <div class="sub-card flex-between" style="margin-bottom:8px;">
+            <div>
+              <div style="font-weight:600; font-size:13px;">${escapeHtml(it.name)} <span class="badge badge-gold">${it.cost} G</span></div>
+              <div class="muted" style="font-size:11px;">${escapeHtml(it.category)} — ${escapeHtml(it.desc)}</div>
+            </div>
+            <div class="row">
+              <button type="button" class="btn btn-cyan-soft btn-sm" data-action="edit-shop" data-id="${escapeHtml(it.id)}">Edit</button>
+              <button type="button" class="btn btn-danger btn-sm" data-action="del-shop" data-id="${escapeHtml(it.id)}">Delete</button>
+            </div>
+          </div>
+        `).join('');
+
+        // Quest Manager List
+        const statSelect = document.getElementById('mgr-quest-stat');
+        const prevStat = statSelect.value;
+        statSelect.innerHTML = state.attributes.map(a => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.code)} — ${escapeHtml(a.name)}</option>`).join('');
+        if (prevStat && state.attributes.some(a => a.id === prevStat)) statSelect.value = prevStat;
+
+        document.getElementById('mgr-quests-list').innerHTML = state.quests.map(q => {
+          const a = getAttr(q.stat);
+          const days = (!Array.isArray(q.days) || q.days.length === 7) ? 'Every Day' : q.days.map(i => DAY_NAMES[i]).join('/');
+          return `
+            <div class="sub-card flex-between" style="margin-bottom:8px;">
+              <div>
+                <div style="font-weight:600; font-size:13px;">${escapeHtml(q.title)}</div>
+                <div class="row" style="gap:5px; margin-top:3px;">
+                  <span class="badge">${q.tier}-Tier</span>
+                  <span class="badge">+${q.xp} XP</span>
+                  <span class="badge badge-gold">+${q.gold || 0} G</span>
+                  <span class="badge badge-emerald">${escapeHtml(a.code)} +${q.statGain}</span>
+                  <span class="mono dim" style="font-size:10px;">${escapeHtml(days)}</span>
+                </div>
+              </div>
+              <div class="row">
+                <button type="button" class="btn btn-cyan-soft btn-sm" data-action="edit-quest" data-id="${escapeHtml(q.id)}">Edit</button>
+                <button type="button" class="btn btn-danger btn-sm" data-action="del-quest" data-id="${escapeHtml(q.id)}">Delete</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const kb = Math.max(0.1, new Blob([JSON.stringify(state)]).size / 1024);
+        document.getElementById('data-size-badge').textContent = `${kb.toFixed(1)} KB`;
+      }
+
+      function buildDayCheckboxes(selected = [0, 1, 2, 3, 4, 5, 6]) {
+        document.getElementById('mgr-days-checkboxes').innerHTML = DAY_NAMES.map((n, i) => `
+          <label class="day-chip"><input type="checkbox" class="mgr-day-cb" value="${i}" ${selected.includes(i) ? 'checked' : ''} /><span>${n}</span></label>
+        `).join('');
+      }
+
+      function openQuestForm(id = null) {
+        const f = document.getElementById('mgr-quest-form');
+        f.classList.remove('hidden');
         if (id) {
           const q = state.quests.find(x => x.id === id);
           if (!q) return;
@@ -1660,221 +1912,235 @@
           document.getElementById('mgr-quest-title').value = q.title;
           document.getElementById('mgr-quest-tier').value = q.tier;
           document.getElementById('mgr-quest-xp').value = q.xp;
+          document.getElementById('mgr-quest-gold').value = q.gold || 0;
           document.getElementById('mgr-quest-stat').value = q.stat;
-          document.getElementById('mgr-quest-stat-gain').value = q.statGain || 1;
-          buildDayCheckboxes(Array.isArray(q.days) && q.days.length ? q.days : [0, 1, 2, 3, 4, 5, 6]);
+          document.getElementById('mgr-quest-stat-gain').value = q.statGain;
+          buildDayCheckboxes(q.days);
         } else {
-          document.getElementById('mgr-form-title').textContent = 'Create New Quest';
+          document.getElementById('mgr-form-title').textContent = 'Create Quest';
           document.getElementById('mgr-quest-id').value = '';
           document.getElementById('mgr-quest-title').value = '';
-          document.getElementById('mgr-quest-tier').value = 'Medium';
+          document.getElementById('mgr-quest-tier').value = 'C';
           document.getElementById('mgr-quest-xp').value = 50;
-          document.getElementById('mgr-quest-stat').value = state.attributes[2]?.id || 'INT';
+          document.getElementById('mgr-quest-gold').value = 25;
           document.getElementById('mgr-quest-stat-gain').value = 2;
           buildDayCheckboxes([0, 1, 2, 3, 4, 5, 6]);
         }
-        form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function openShopForm(id = null) {
+        const f = document.getElementById('shop-mgr-form');
+        f.classList.remove('hidden');
+        if (id) {
+          const it = state.shopItems.find(x => x.id === id);
+          if (!it) return;
+          document.getElementById('shop-mgr-form-title').textContent = 'Edit Shop Item';
+          document.getElementById('shop-mgr-id').value = it.id;
+          document.getElementById('shop-mgr-name').value = it.name;
+          document.getElementById('shop-mgr-cost').value = it.cost;
+          document.getElementById('shop-mgr-cat').value = it.category;
+          document.getElementById('shop-mgr-desc').value = it.desc;
+        } else {
+          document.getElementById('shop-mgr-form-title').textContent = 'Create Shop Item';
+          document.getElementById('shop-mgr-id').value = '';
+          document.getElementById('shop-mgr-name').value = '';
+          document.getElementById('shop-mgr-cost').value = 100;
+          document.getElementById('shop-mgr-cat').value = 'Leisure';
+          document.getElementById('shop-mgr-desc').value = '';
+        }
+      }
+
+      function tickTimers() {
+        const now = new Date();
+        const mid = new Date(now); mid.setHours(24, 0, 0, 0);
+        document.getElementById('midnight-timer').textContent = formatDuration(mid - now);
+        checkDayRollover();
+
+        const gt = document.getElementById('gate-timer-text');
+        if (state.exam.active && state.exam.endsAt) {
+          const left = state.exam.endsAt - Date.now();
+          if (left <= 0) abandonExam(true);
+          else gt.textContent = formatDuration(left);
+        } else if (isExamOnCooldown()) {
+          const left = state.exam.cooldownUntil - Date.now();
+          if (left <= 0) { state.exam.cooldownUntil = null; saveState(); renderGate(); }
+          else gt.textContent = `CD ${formatDuration(left)}`;
+        }
       }
 
       // =========================================================================
-      // EVENT LISTENERS (Strict Event Delegation, Zero Inline Handlers)
+      // EVENT LISTENERS (Strict Delegation)
       // =========================================================================
-      document.querySelectorAll('.sys-tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
-      });
-
-      document.getElementById('scroll-to-gate-btn').addEventListener('click', () => {
-        document.getElementById('dungeon-gate-section').scrollIntoView({ behavior: 'smooth' });
-      });
-
+      document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.getAttribute('data-tab'))));
+      document.getElementById('scroll-to-gate-btn').addEventListener('click', () => document.getElementById('dungeon-gate-section').scrollIntoView({ behavior: 'smooth' }));
       document.getElementById('dashboard-edit-stats-btn').addEventListener('click', () => {
         switchTab('settings');
-        document.getElementById('core-attributes-manager-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('core-attributes-manager-card').scrollIntoView({ behavior: 'smooth' });
       });
-
-      document.getElementById('quests-list').addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-action="toggle-quest"]');
-        if (!btn) return;
-        toggleQuest(btn.getAttribute('data-id'));
-      });
-
-      document.getElementById('gate-objectives-container').addEventListener('input', (e) => {
-        if (!e.target.classList.contains('exam-proof-input')) return;
-        const id = e.target.getAttribute('data-obj-id');
-        state.exam.proofs[id] = e.target.value;
-        saveState();
-        updateClearGateButtonState();
-      });
-
-      document.getElementById('calendar-grid').addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-cal-date]');
-        if (!btn) return;
-        selectedCalDate = btn.getAttribute('data-cal-date');
-        renderCalendar();
-      });
-
-      document.getElementById('mgr-quests-list').addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-action]');
-        if (!btn) return;
-        const action = btn.getAttribute('data-action');
-        const id = btn.getAttribute('data-id');
-        if (action === 'edit-quest') openEditQuestForm(id);
-        if (action === 'delete-quest') deleteQuest(id);
-      });
-
       document.getElementById('show-all-quests-toggle').addEventListener('change', renderQuests);
-
       document.getElementById('hunter-name-input').addEventListener('change', (e) => {
         state.hunterName = e.target.value.trim() || 'Player';
         saveState();
         showToast('Hunter name updated.', 'cyan');
       });
 
-      document.getElementById('reset-day-btn').addEventListener('click', () => {
-        const earned = state.todayLedger.xpEarned || 0;
-        openConfirmModal(
-          'Reset Today & Roll Back XP?',
-          earned > 0
-            ? `This will uncheck all quests for today AND subtract the ${earned} XP (plus today's stat XP and any All-Clear bonus) earned today.`
-            : 'This will uncheck all quests for today.',
-          () => resetTodayProgress()
-        );
+      document.getElementById('quests-list').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-action="toggle-quest"]');
+        if (b) toggleQuest(b.getAttribute('data-id'));
       });
 
+      document.getElementById('reset-day-btn').addEventListener('click', () => {
+        openConfirmModal('Reset Day & Roll Back?', `Uncheck today's quests and roll back ${state.todayLedger.xpEarned} XP, today's stat XP, and ${state.todayLedger.todayGold} G.`, resetTodayProgress);
+      });
+
+      // Gate
       document.getElementById('enter-exam-btn').addEventListener('click', enterExam);
       document.getElementById('clear-gate-btn').addEventListener('click', clearGate);
-      document.getElementById('abandon-gate-btn').addEventListener('click', () => {
-        openConfirmModal(
-          'Abandon Dungeon Gate?',
-          'Abandoning an active exam triggers a 24-hour cooldown before you can re-enter.',
-          () => abandonExam(false)
-        );
-      });
-
+      document.getElementById('abandon-gate-btn').addEventListener('click', () => openConfirmModal('Abandon Gate?', 'Triggers a fail cooldown before you can re-enter.', () => abandonExam(false)));
       document.getElementById('dev-force-unlock-btn').addEventListener('click', () => {
         state.exam.forceUnlock = !state.exam.forceUnlock;
         saveState();
         renderGate();
-        showToast(state.exam.forceUnlock ? 'Exam Gate unlocked for testing.' : 'Exam Gate test unlock disabled.', 'purple');
+      });
+      document.getElementById('gate-objectives-container').addEventListener('input', (e) => {
+        if (e.target.classList.contains('exam-proof-input')) {
+          state.exam.proofs[e.target.getAttribute('data-test-id')] = e.target.value;
+          saveState(); updateClearBtn();
+        }
+      });
+      document.getElementById('gate-objectives-container').addEventListener('change', (e) => {
+        if (e.target.classList.contains('exam-check-cb')) {
+          state.exam.checks[e.target.getAttribute('data-test-id')] = e.target.checked;
+          saveState(); updateClearBtn();
+        }
       });
 
-      // Calendar navigation
-      document.getElementById('cal-prev-btn').addEventListener('click', () => {
-        calViewMonth -= 1;
-        if (calViewMonth < 0) { calViewMonth = 11; calViewYear -= 1; }
-        renderCalendar();
+      // Shop & Inventory
+      document.getElementById('shop-items-grid').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-action="buy-item"]');
+        if (b) buyShopItem(b.getAttribute('data-id'));
       });
-      document.getElementById('cal-next-btn').addEventListener('click', () => {
-        calViewMonth += 1;
-        if (calViewMonth > 11) { calViewMonth = 0; calViewYear += 1; }
-        renderCalendar();
-      });
-      document.getElementById('cal-today-btn').addEventListener('click', () => {
-        const now = new Date();
-        calViewYear = now.getFullYear();
-        calViewMonth = now.getMonth();
-        selectedCalDate = getTodayString();
-        renderCalendar();
+      document.getElementById('inventory-list').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-action]');
+        if (!b) return;
+        const id = b.getAttribute('data-id');
+        if (b.getAttribute('data-action') === 'toggle-inv') {
+          const item = state.inventory.find(x => x.id === id);
+          if (item) { item.status = item.status === 'Used' ? 'Available' : 'Used'; saveState(); renderShop(); }
+        } else if (b.getAttribute('data-action') === 'del-inv') {
+          state.inventory = state.inventory.filter(x => x.id !== id);
+          saveState(); renderShop();
+        }
       });
 
-      // Settings: Core Attributes Manager
+      // Calendar
+      document.getElementById('calendar-grid').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-cal-date]');
+        if (b) { selectedCalDate = b.getAttribute('data-cal-date'); renderCalendar(); }
+      });
+      document.getElementById('cal-prev-btn').addEventListener('click', () => { calViewMonth -= 1; if (calViewMonth < 0) { calViewMonth = 11; calViewYear -= 1; } renderCalendar(); });
+      document.getElementById('cal-next-btn').addEventListener('click', () => { calViewMonth += 1; if (calViewMonth > 11) { calViewMonth = 0; calViewYear += 1; } renderCalendar(); });
+      document.getElementById('cal-today-btn').addEventListener('click', () => { const n = new Date(); calViewYear = n.getFullYear(); calViewMonth = n.getMonth(); selectedCalDate = getTodayString(); renderCalendar(); });
+
+      // Settings: Attributes
       document.getElementById('attributes-manager-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        document.querySelectorAll('.attr-mgr-input').forEach(input => {
-          const id = input.getAttribute('data-attr-id');
-          const field = input.getAttribute('data-field');
-          const attr = state.attributes.find(a => a.id === id);
-          if (!attr) return;
-          if (field === 'code') {
-            attr.code = input.value.trim().toUpperCase().slice(0, 6) || attr.code;
-          } else if (field === 'name') {
-            attr.name = input.value.trim().slice(0, 24) || attr.name;
-          } else if (field === 'level') {
-            const val = parseInt(input.value, 10);
-            attr.level = Math.max(1, Number.isFinite(val) ? val : 1);
-          } else if (field === 'xp') {
-            const val = parseInt(input.value, 10);
-            attr.xp = Math.max(0, Number.isFinite(val) ? val : 0);
-          }
+        document.querySelectorAll('.attr-mgr-input').forEach(inp => {
+          const a = state.attributes.find(x => x.id === inp.getAttribute('data-attr-id'));
+          const f = inp.getAttribute('data-field');
+          if (!a) return;
+          if (f === 'code') a.code = inp.value.trim().toUpperCase().slice(0, 6) || a.code;
+          if (f === 'name') a.name = inp.value.trim().slice(0, 24) || a.name;
+          if (f === 'level') a.level = Math.max(1, parseInt(inp.value, 10) || 1);
+          if (f === 'xp') a.xp = Math.max(0, parseInt(inp.value, 10) || 0);
         });
-        saveState();
-        renderAll();
-        showToast('Attributes updated!', 'purple');
+        saveState(); renderAll(); showToast('Attributes updated!', 'purple');
+      });
+
+      // Settings: Exam Editor
+      document.getElementById('exam-editor-select').addEventListener('change', renderExamEditor);
+      document.getElementById('exam-editor-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const key = document.getElementById('exam-editor-select').value;
+        const exam = state.rankExams[key];
+        if (!exam) return;
+        exam.timerHours = Math.max(1, parseInt(document.getElementById('exam-edit-timer').value, 10) || 48);
+        exam.cooldownHours = Math.max(1, parseInt(document.getElementById('exam-edit-cooldown').value, 10) || 24);
+        exam.rewardGold = Math.max(0, parseInt(document.getElementById('exam-edit-gold').value, 10) || 0);
+        document.querySelectorAll('.exam-edit-task').forEach(inp => {
+          const t = exam.tests.find(x => x.id === inp.getAttribute('data-test-id'));
+          if (t) t.task = inp.value.trim() || t.task;
+        });
+        saveState(); renderGate(); showToast(`${exam.label} exam saved!`, 'purple');
+      });
+
+      // Settings: Shop Manager
+      document.getElementById('shop-mgr-new-btn').addEventListener('click', () => openShopForm(null));
+      document.getElementById('shop-mgr-cancel-btn').addEventListener('click', () => document.getElementById('shop-mgr-form').classList.add('hidden'));
+      document.getElementById('shop-mgr-list').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-action]');
+        if (!b) return;
+        const id = b.getAttribute('data-id');
+        if (b.getAttribute('data-action') === 'edit-shop') openShopForm(id);
+        if (b.getAttribute('data-action') === 'del-shop') { state.shopItems = state.shopItems.filter(x => x.id !== id); saveState(); renderAll(); showToast('Shop item deleted.', 'cyan'); }
+      });
+      document.getElementById('shop-mgr-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('shop-mgr-id').value;
+        const data = {
+          name: document.getElementById('shop-mgr-name').value.trim(),
+          cost: Math.max(1, parseInt(document.getElementById('shop-mgr-cost').value, 10) || 50),
+          category: document.getElementById('shop-mgr-cat').value.trim() || 'General',
+          desc: document.getElementById('shop-mgr-desc').value.trim()
+        };
+        if (id) { const ex = state.shopItems.find(x => x.id === id); if (ex) Object.assign(ex, data); }
+        else state.shopItems.push({ id: `s_${Date.now()}`, ...data });
+        saveState(); renderAll(); document.getElementById('shop-mgr-form').classList.add('hidden'); showToast('Shop item saved!', 'gold');
       });
 
       // Settings: Quest Manager
-      document.getElementById('mgr-new-quest-btn').addEventListener('click', () => openEditQuestForm(null));
-      document.getElementById('mgr-cancel-btn').addEventListener('click', () => {
-        document.getElementById('mgr-quest-form').classList.add('hidden');
+      document.getElementById('mgr-new-quest-btn').addEventListener('click', () => openQuestForm(null));
+      document.getElementById('mgr-cancel-btn').addEventListener('click', () => document.getElementById('mgr-quest-form').classList.add('hidden'));
+      document.getElementById('mgr-select-everyday-btn').addEventListener('click', () => document.querySelectorAll('.mgr-day-cb').forEach(cb => { cb.checked = true; }));
+      document.getElementById('mgr-quests-list').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-action]');
+        if (!b) return;
+        const id = b.getAttribute('data-id');
+        if (b.getAttribute('data-action') === 'edit-quest') openQuestForm(id);
+        if (b.getAttribute('data-action') === 'del-quest') { state.quests = state.quests.filter(x => x.id !== id); recordTodaySnapshot(); saveState(); renderAll(); showToast('Quest deleted.', 'cyan'); }
       });
-      document.getElementById('mgr-select-everyday-btn').addEventListener('click', () => {
-        document.querySelectorAll('.mgr-day-cb').forEach(cb => { cb.checked = true; });
-      });
-
       document.getElementById('mgr-quest-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const id = document.getElementById('mgr-quest-id').value;
-        const title = document.getElementById('mgr-quest-title').value.trim();
-        const tier = document.getElementById('mgr-quest-tier').value;
-        const xp = Math.max(5, parseInt(document.getElementById('mgr-quest-xp').value, 10) || 25);
-        const stat = document.getElementById('mgr-quest-stat').value;
-        const statGain = Math.max(1, parseInt(document.getElementById('mgr-quest-stat-gain').value, 10) || 1);
-        const checkedDays = Array.from(document.querySelectorAll('.mgr-day-cb:checked')).map(cb => parseInt(cb.value, 10));
-        const days = checkedDays.length > 0 ? checkedDays : [0, 1, 2, 3, 4, 5, 6];
-
-        if (id) {
-          const existing = state.quests.find(q => q.id === id);
-          if (existing) Object.assign(existing, { title, tier, xp, stat, statGain, days });
-          showToast('Quest updated!', 'cyan');
-        } else {
-          state.quests.push({ id: `q_${Date.now()}`, title, tier, xp, stat, statGain, days, done: false });
-          showToast('New quest created!', 'emerald');
-        }
-        recordTodaySnapshot();
-        saveState();
-        renderAll();
-        document.getElementById('mgr-quest-form').classList.add('hidden');
-      });
-
-      // Settings: Progression Tuning
-      document.getElementById('system-settings-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        state.settings = {
-          baseXp: Math.max(20, parseInt(document.getElementById('setting-base-xp').value, 10) || 100),
-          xpExponent: Math.max(1.0, parseFloat(document.getElementById('setting-xp-exp').value) || 1.3),
-          allClearBonus: Math.max(0, parseInt(document.getElementById('setting-all-clear-xp').value, 10) || 0)
+        const daysChecked = Array.from(document.querySelectorAll('.mgr-day-cb:checked')).map(c => parseInt(c.value, 10));
+        const data = {
+          title: document.getElementById('mgr-quest-title').value.trim(),
+          tier: document.getElementById('mgr-quest-tier').value,
+          xp: Math.max(5, parseInt(document.getElementById('mgr-quest-xp').value, 10) || 25),
+          gold: Math.max(0, parseInt(document.getElementById('mgr-quest-gold').value, 10) || 0),
+          stat: document.getElementById('mgr-quest-stat').value,
+          statGain: Math.max(1, parseInt(document.getElementById('mgr-quest-stat-gain').value, 10) || 1),
+          days: daysChecked.length ? daysChecked : [0, 1, 2, 3, 4, 5, 6]
         };
-        saveState();
-        renderAll();
-        showToast('Progression rules saved!', 'cyan');
+        if (id) { const ex = state.quests.find(x => x.id === id); if (ex) Object.assign(ex, data); }
+        else state.quests.push({ id: `q_${Date.now()}`, ...data, done: false });
+        recordTodaySnapshot(); saveState(); renderAll(); document.getElementById('mgr-quest-form').classList.add('hidden'); showToast('Quest saved!', 'cyan');
       });
 
-      // Modals
-      document.getElementById('modal-close-btn').addEventListener('click', () => {
-        document.getElementById('celebration-modal').classList.add('hidden');
-      });
-      document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
-        document.getElementById('confirm-modal').classList.add('hidden');
-        confirmCallback = null;
-      });
+      // Modals & Data Management
+      document.getElementById('modal-close-btn').addEventListener('click', () => document.getElementById('celebration-modal').classList.add('hidden'));
+      document.getElementById('confirm-cancel-btn').addEventListener('click', () => { document.getElementById('confirm-modal').classList.add('hidden'); confirmCallback = null; });
       document.getElementById('confirm-ok-btn').addEventListener('click', () => {
         document.getElementById('confirm-modal').classList.add('hidden');
         if (typeof confirmCallback === 'function') confirmCallback();
         confirmCallback = null;
       });
-
-      // Export / Import / Reset All
       document.getElementById('export-json-btn').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `the-system-backup-${getTodayString()}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('Backup exported as JSON.', 'cyan');
+        const a = document.createElement('a'); a.href = url; a.download = `the-system-backup-${getTodayString()}.json`; a.click();
+        URL.revokeObjectURL(url); showToast('JSON backup exported.', 'cyan');
       });
-
       document.getElementById('import-json-input').addEventListener('change', (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
@@ -1882,35 +2148,22 @@
         reader.onload = () => {
           try {
             const parsed = JSON.parse(reader.result);
-            if (!parsed || typeof parsed !== 'object') throw new Error('Invalid JSON');
-            state = normalizeState(parsed);
-            saveState();
-            renderAll();
-            showToast('Progress imported successfully!', 'emerald');
-          } catch (err) {
-            showToast('Invalid backup JSON file.', 'red');
-          }
+            if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
+            state = normalizeState(parsed); saveState(); renderAll(); showToast('Backup restored!', 'emerald');
+          } catch (err) { showToast('Invalid JSON backup file.', 'red'); }
         };
-        reader.readAsText(file);
-        e.target.value = '';
+        reader.readAsText(file); e.target.value = '';
       });
-
       document.getElementById('reset-all-btn').addEventListener('click', () => {
-        openConfirmModal(
-          'Reset All Progress?',
-          'This will wipe your Hunter level, stats, quests, and calendar history back to E-Rank Level 1 with the starter routine.',
-          () => {
-            safeRemoveItem(STORAGE_KEY);
-            state = getDefaultState();
-            recordTodaySnapshot();
-            saveState();
-            renderAll();
-            showToast('System reset to Level 1.', 'red');
-          }
-        );
+        openConfirmModal('Reset All Progress?', 'This resets Level, XP, Gold, stats, quests, shop, exams, and history back to defaults.', () => {
+          safeRemoveItem(STORAGE_KEY);
+          state = getDefaultState();
+          recordTodaySnapshot(); saveState(); renderAll(); showToast('System reset to Level 1.', 'red');
+        });
       });
 
-      // Initial Boot
+      // Boot
+      checkDayRollover();
       recordTodaySnapshot();
       renderAll();
       tickTimers();
